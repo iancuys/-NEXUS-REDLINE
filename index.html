@@ -1,215 +1,168 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
-<title>A.R.L. N.X. OVERDRIVE | REDLINE</title>
+<title>A.R.L. GEN 12 // N.X. OVERDRIVE</title>
 <style>
-:root{--red:#ff3030;--red2:#a91520;--bg:#080808;--panel:#111;--muted:#aaa;--line:#512027}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#26090d 0,#0b0809 42%,#050505 100%);color:#f5eeee;font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
-header{padding:28px 22px 18px;border-bottom:1px solid var(--line);background:#090909d9;position:sticky;top:0;backdrop-filter:blur(10px);z-index:2}
-.wrap{max-width:1100px;margin:auto}
-.kicker{color:var(--red);font-size:.72rem;font-weight:800;letter-spacing:.22em}
-h1{font-size:clamp(1.65rem,5vw,2.8rem);margin:8px 0 4px;letter-spacing:.04em}
-h1 span{color:var(--red);text-shadow:0 0 18px #ff303055}
-.sub{color:var(--muted);font-size:.9rem}
-.status{display:inline-flex;align-items:center;gap:8px;border:1px solid #246b42;color:#8cf0ad;padding:7px 11px;border-radius:99px;font-size:.72rem;font-weight:800;letter-spacing:.1em}
-.dot{width:7px;height:7px;background:#5cf08a;border-radius:50%;box-shadow:0 0 10px #5cf08a}
-main{max-width:1100px;margin:22px auto;padding:0 18px 50px}
-.topgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
-.panel{background:linear-gradient(145deg,#151011,#0c0c0c);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 12px 35px #0008}
-.panel h2{font-size:.9rem;letter-spacing:.12em;color:var(--red);margin:0 0 14px}
-.core{min-height:190px;display:flex;flex-direction:column;justify-content:center}
-.core strong{font-size:clamp(1.7rem,5vw,2.5rem);letter-spacing:.04em;color:#ff4b52}
-.core p{color:#c7bfc0;line-height:1.5;margin:8px 0 0}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{padding:12px;border:1px solid #382126;border-radius:10px;background:#0b090a}
-.stat small{display:block;color:var(--muted);font-size:.68rem;letter-spacing:.1em}
-.stat b{display:block;margin-top:7px;color:#f5eeee;font-size:.92rem}
-.section-title{display:flex;align-items:center;justify-content:space-between;margin:25px 2px 12px}
-.section-title h2{margin:0;color:var(--red);font-size:.9rem;letter-spacing:.15em}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.module{cursor:pointer;text-align:left;color:inherit;background:#100d0e;border:1px solid #52232a;border-radius:12px;padding:15px;min-height:130px;transition:.18s}
-.module:hover,.module:focus{outline:none;border-color:var(--red);transform:translateY(-2px);box-shadow:0 0 22px #ff303022}
-.module .ico{font-size:1.35rem;color:var(--red)}
-.module h3{font-size:.78rem;letter-spacing:.08em;margin:10px 0 6px}
-.module p{font-size:.75rem;color:var(--muted);line-height:1.4;margin:0}
-.terminal{display:flex;gap:9px;margin-top:12px}
-input{min-width:0;flex:1;background:#080808;color:#fff;border:1px solid #66303a;border-radius:9px;padding:13px;font-size:.9rem;outline:none}
-input:focus{border-color:var(--red);box-shadow:0 0 0 3px #ff303018}
-button.action{background:var(--red);border:1px solid var(--red);color:#160506;border-radius:9px;padding:0 17px;font-weight:900;letter-spacing:.06em;cursor:pointer}
-button.action:hover{filter:brightness(1.12)}
-.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.quick button{background:#171012;border:1px solid #632831;color:#f2dfe1;border-radius:8px;padding:9px 11px;font-size:.7rem;font-weight:800;cursor:pointer}
-.quick button:hover{border-color:var(--red);color:#fff}
-.log{margin-top:12px;background:#070707;border:1px solid #302025;border-radius:10px;padding:13px;min-height:90px;color:#c8bfc0;font: .8rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap}
-footer{margin-top:22px;color:#766d6e;text-align:center;font-size:.7rem;letter-spacing:.12em}
-
-.boot-screen{position:fixed;inset:0;z-index:10;background:radial-gradient(ellipse at center,#26090d 0,#090708 58%,#030303 100%);display:flex;align-items:center;justify-content:center;padding:22px;transition:opacity .65s ease,visibility .65s ease}
-.boot-screen.done{opacity:0;visibility:hidden;pointer-events:none}
-.boot-box{width:min(680px,100%);border:1px solid #a92330;border-radius:16px;background:#090909f2;box-shadow:0 0 45px #ff303022;padding:clamp(20px,5vw,34px);font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
-.boot-brand{font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--red);font-weight:900;letter-spacing:.14em;font-size:clamp(1.2rem,4vw,1.8rem);margin-bottom:5px}
-.boot-sub{color:#a99b9d;font-size:.72rem;letter-spacing:.14em;margin-bottom:24px}
-.boot-lines{height:205px;overflow:hidden;border:1px solid #382126;border-radius:9px;background:#050505;padding:13px;color:#d8c6c8;font-size:.76rem;line-height:1.8}
-.boot-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.boot-line .ok{color:#76e69b}.boot-line .tag{color:#ff555d}
-.boot-progress-row{display:flex;justify-content:space-between;color:#c7bfc0;font-size:.72rem;margin:16px 0 8px}
-.boot-track{height:8px;background:#241317;border:1px solid #512027;border-radius:99px;overflow:hidden}
-.boot-fill{height:100%;width:0;background:linear-gradient(90deg,#9e1420,#ff3030);box-shadow:0 0 14px #ff3030;transition:width .2s}
-.boot-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#817477;font-size:.65rem;letter-spacing:.1em;margin-top:16px}
-.skip-boot{margin-top:18px;background:#170b0d;border:1px solid #632831;color:#f2dfe1;border-radius:8px;padding:9px 12px;font-weight:800;font-size:.68rem;letter-spacing:.08em;cursor:pointer}
-.skip-boot:hover{border-color:var(--red);color:#fff}
-@media(prefers-reduced-motion:reduce){.boot-screen,.boot-fill{transition:none}}
-
-@media(max-width:760px){.topgrid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}header{position:relative}}
-@media(max-width:390px){.grid{grid-template-columns:1fr}.terminal{flex-direction:column}.action{padding:12px!important}}
+:root{--red:#ff3030;--red2:#a90016;--bg:#070809;--panel:#101214;--panel2:#15191c;--line:#4a171d;--muted:#92999f;--white:#f2f2f2;--green:#72ff9b;--amber:#ffc45b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 50% -15%,#3a080f 0,transparent 38%),var(--bg);color:var(--white);font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.11;background-image:linear-gradient(rgba(255,48,48,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,48,48,.13) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:1500px;margin:auto;padding:18px;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid var(--red);background:#0a0b0df2;padding:14px 18px;box-shadow:0 0 22px #ff303022;border-radius:12px;position:sticky;top:8px;z-index:5;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border:1px solid var(--red);display:grid;place-items:center;color:var(--red);font-weight:900;font-size:22px;transform:rotate(45deg);box-shadow:0 0 14px #ff303044}.logo span{transform:rotate(-45deg)}.brand h1{font-size:17px;letter-spacing:2px;margin:0}.brand small{display:block;color:var(--red);font-size:10px;letter-spacing:2px;margin-top:4px}.header-right{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--muted)}.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);margin-right:6px}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:16px;margin-top:16px}.sidebar,.panel{background:linear-gradient(145deg,#111416,#0b0d0f);border:1px solid var(--line);border-radius:12px;box-shadow:0 0 18px #0008}.sidebar{padding:14px;height:max-content;position:sticky;top:90px}.nav-label{font-size:10px;color:var(--red);letter-spacing:2px;margin:8px 8px 12px}.nav{display:flex;flex-direction:column;gap:6px}.nav button{background:transparent;border:1px solid transparent;color:#b9bec2;text-align:left;padding:11px;border-radius:7px;font-size:13px}.nav button:hover,.nav button.active{border-color:#76212a;background:#240d11;color:white;box-shadow:inset 3px 0 var(--red)}.sidebar-foot{border-top:1px solid #382025;margin-top:18px;padding:13px 7px 3px;color:var(--muted);font-size:10px;line-height:1.7}
+main{min-width:0}.view{display:none}.view.active{display:block}.hero{padding:23px;border:1px solid var(--red);border-radius:12px;background:linear-gradient(110deg,#21090d,#0e1012 65%);position:relative;overflow:hidden}.hero:after{content:"N.X.";position:absolute;right:20px;top:2px;font-size:100px;font-weight:900;color:#ff30300b;letter-spacing:-8px}.eyebrow{color:var(--red);font-size:10px;letter-spacing:3px}.hero h2{font-size:clamp(25px,4vw,42px);margin:10px 0 5px;letter-spacing:2px}.hero p{color:#aeb4b8;margin:0;max-width:650px;font-size:13px;line-height:1.6}.hero-actions{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap}
+.btn{background:#1a1012;border:1px solid var(--red);color:#fff;padding:10px 13px;border-radius:7px;font-size:12px}.btn:hover{background:#3a0d14;box-shadow:0 0 14px #ff303033}.btn.primary{background:var(--red);color:#100607;font-weight:800}.btn.ghost{border-color:#45494d;background:#111}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}.stat{padding:15px;border:1px solid var(--line);border-radius:10px;background:#0e1113}.stat span{color:var(--muted);font-size:10px;letter-spacing:1px}.stat strong{display:block;font-size:24px;margin-top:8px}.stat em{font-style:normal;color:var(--green);font-size:10px}
+.columns{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}.panel{padding:16px;margin-bottom:14px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.panel h3{margin:0;font-size:13px;letter-spacing:1px}.tag{font-size:9px;color:var(--red);border:1px solid #6d222b;padding:4px 7px;border-radius:20px}.muted{color:var(--muted)}.small{font-size:11px}.activity{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid #22282b;font-size:12px}.activity:last-child{border:0}.activity b{color:var(--red);font-size:10px;min-width:56px}.module-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.module{padding:14px;border:1px solid #3d1a20;border-radius:9px;background:#111416;min-height:105px}.module strong{display:block;font-size:12px;margin:8px 0 5px}.module p{font-size:10px;color:var(--muted);line-height:1.5;margin:0}.module .symbol{color:var(--red);font-size:18px}
+.field{width:100%;background:#080a0b;border:1px solid #493037;border-radius:7px;color:#fff;padding:11px;outline:none}.field:focus{border-color:var(--red);box-shadow:0 0 0 2px #ff303022}.form-row{display:flex;gap:8px;flex-wrap:wrap}.form-row>*{flex:1;min-width:130px}.terminal{background:#050708;border:1px solid #61212b;border-radius:9px;padding:14px;min-height:280px;font:12px/1.7 ui-monospace,Consolas,monospace}.terminal-output{height:210px;overflow:auto;white-space:pre-wrap;color:#c6d0d2}.terminal-line{color:var(--green)}.terminal-form{display:flex;gap:8px;margin-top:10px}.terminal-form input{flex:1;min-width:0;background:#080b0c;border:1px solid #4b252b;color:#fff;padding:11px;border-radius:6px}.terminal-form button{background:var(--red);border:0;padding:0 16px;border-radius:6px;font-weight:800}
+.list-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #252a2d;font-size:12px}.list-item:last-child{border:0}.list-item small{display:block;color:var(--muted);margin-top:4px}.pill{font-size:9px;border:1px solid #4b252b;color:#ff8585;border-radius:20px;padding:4px 7px}.danger{color:#ff7777}.good{color:var(--green)}.empty{color:var(--muted);font-size:12px;padding:15px 0;text-align:center}
+textarea.field{min-height:100px;resize:vertical}.meter{height:7px;background:#292d30;border-radius:10px;overflow:hidden;margin-top:8px}.meter i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#8b101d,var(--red));transition:width .3s}.toggle{display:flex;align-items:center;gap:8px;font-size:12px;color:#c3c8cb}
+footer{text-align:center;padding:48px 10px 20px;border-top:1px solid #40151b;margin-top:28px}.beta{font-family:Impact,'Arial Black',sans-serif;font-size:clamp(64px,12vw,112px);line-height:.78;letter-spacing:3px;color:#f5f5f5;text-shadow:0 0 18px #ff303066,3px 3px 0 #9c101b}.made{font-size:13px;letter-spacing:1px;margin:0;color:#ddd}.credit{font-size:9px;letter-spacing:3px;color:var(--red);margin-top:13px}
+.toast{position:fixed;right:18px;bottom:18px;background:#160b0e;border:1px solid var(--red);color:white;padding:12px 16px;border-radius:8px;font-size:12px;box-shadow:0 0 20px #ff303033;z-index:20;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;z-index:30;padding:18px}.modal.show{display:grid}.modal-box{max-width:430px;width:100%;padding:20px;background:#0e1113;border:1px solid var(--red);border-radius:12px}.modal-box h3{margin-top:0;color:var(--red)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static}.nav{display:grid;grid-template-columns:repeat(3,1fr)}.nav-label,.sidebar-foot{display:none}.columns{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.module-grid{grid-template-columns:repeat(2,1fr)}header{position:relative;top:0}}
+@media(max-width:480px){.app{padding:10px}.header-right{display:none}.nav{grid-template-columns:repeat(2,1fr)}.module-grid{grid-template-columns:1fr 1fr}.hero{padding:17px}.stat{padding:12px}.stat strong{font-size:20px}}
 </style>
 </head>
 <body>
-
-<div class="boot-screen" id="bootScreen" role="status" aria-live="polite">
-  <div class="boot-box">
-    <div class="boot-brand">A.R.L. N.X. OVERDRIVE</div>
-    <div class="boot-sub">TITANIUM ASCENSION · REDLINE GEN 11 · INITIALIZATION</div>
-    <div class="boot-lines" id="bootLines">
-      <div class="boot-line"><span class="tag">[BOOT]</span> Preparing REDLINE environment...</div>
-    </div>
-    <div class="boot-progress-row"><span id="bootStatus">INITIALIZING CORE...</span><strong id="bootPercent">0%</strong></div>
-    <div class="boot-track"><div class="boot-fill" id="bootFill"></div></div>
-    <div class="boot-foot"><span>SECURE LOCAL SESSION</span><span>PLUGIN INSTALLATION SIMULATION</span></div>
-    <button class="skip-boot" id="skipBoot" type="button">SKIP INITIALIZATION</button>
-  </div>
-</div>
-
-<header><div class="wrap">
-  <div class="kicker">☠ REDLINE COMMAND INTERFACE · GEN 11</div>
-  <h1>A.R.L. <span>N.X. OVERDRIVE</span></h1>
-  <div class="sub">TITANIUM ASCENSION / INDEPENDENT COMMAND CENTER</div>
-  <div style="margin-top:14px"><span class="status"><i class="dot"></i> SYSTEM ONLINE</span></div>
-</div></header>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo"><span>A</span></div><div><h1>A.R.L. // GEN 12</h1><small>N.X. OVERDRIVE SYSTEM</small></div></div>
+ <div class="header-right"><span><i class="status-dot"></i>SYSTEM ONLINE</span><span id="clock">--:--:--</span></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+ <div class="nav-label">COMMAND MENU</div>
+ <nav class="nav">
+  <button class="active" data-view="dashboard">◈ Dashboard</button>
+  <button data-view="terminal">⌘ Command Terminal</button>
+  <button data-view="missions">▣ Mission Control</button>
+  <button data-view="planner">⌖ Tactical Planner</button>
+  <button data-view="lab">⌬ Cyber Lab</button>
+  <button data-view="logs">▤ Commander Log</button>
+  <button data-view="archive">▧ Archive System</button>
+  <button data-view="database">◉ Database</button>
+  <button data-view="monitor">▥ System Monitor</button>
+ </nav>
+ <div class="sidebar-foot">ACCESS LEVEL: COMMANDER<br>IDENTITY: IAN<br>BUILD: GEN-12.0.1<br>HOST: GITHUB PAGES READY</div>
+</aside>
 <main>
-  <div class="topgrid">
-    <section class="panel core">
-      <div class="kicker">CORE INTELLIGENCE</div>
-      <strong>REDLINE ACTIVE</strong>
-      <p>Independent command interface ready. Choose a module or enter a command below. All diagnostics and operations on this demo are simulated locally.</p>
-    </section>
-    <section class="panel">
-      <h2>SYSTEM STATUS</h2>
-      <div class="stats">
-        <div class="stat"><small>CORE</small><b>ONLINE</b></div>
-        <div class="stat"><small>COMMAND PROCESSOR</small><b>READY</b></div>
-        <div class="stat"><small>CYBER LAB</small><b>SAFE SIMULATION</b></div>
-        <div class="stat"><small>MISSION CONTROL</small><b>STANDBY</b></div>
-      </div>
-    </section>
-  </div>
-  <div class="section-title"><h2>COMMAND DECK / MODULES</h2><span class="kicker">08 MODULES</span></div>
-  <section class="grid" id="modules">
-    <button class="module" data-command="FULL DIAGNOSTIC"><div class="ico">⌁</div><h3>CORE DIAGNOSTICS</h3><p>System health and simulated diagnostics.</p></button>
-    <button class="module" data-command="MISSION BRIEF"><div class="ico">◈</div><h3>MISSION CONTROL</h3><p>Mission briefing and objective management.</p></button>
-    <button class="module" data-command="OPEN CYBER LAB"><div class="ico">⌘</div><h3>CYBER LAB</h3><p>Safe cybersecurity learning simulations.</p></button>
-    <button class="module" data-command="SITUATION REPORT"><div class="ico">◎</div><h3>INTEL ANALYSIS</h3><p>Analyze information and scenarios.</p></button>
-    <button class="module" data-command="OPEN TACTICAL PLANNER"><div class="ico">⊞</div><h3>TACTICAL PLANNER</h3><p>Planning and decision analysis.</p></button>
-    <button class="module" data-command="COMMANDER LOG"><div class="ico">▤</div><h3>COMMANDER LOG</h3><p>Personal command records.</p></button>
-    <button class="module" data-command="OPEN ARCHIVE"><div class="ico">▣</div><h3>ARCHIVE</h3><p>Stored simulation records.</p></button>
-    <button class="module" data-command="SYSTEM CONTROL"><div class="ico">⚙</div><h3>SYSTEM CONTROL</h3><p>Interface and configuration controls.</p></button>
-  </section>
-  <section class="panel" style="margin-top:22px">
-    <h2>COMMAND TERMINAL</h2>
-    <div class="sub">Enter a command to update the local simulation log.</div>
-    <form class="terminal" id="commandForm">
-      <input id="commandInput" autocomplete="off" placeholder="Enter A.R.L. command..." aria-label="A.R.L. command">
-      <button class="action" type="submit">EXECUTE</button>
-    </form>
-    <div class="quick">
-      <button data-quick="FULL DIAGNOSTIC">FULL DIAGNOSTIC</button>
-      <button data-quick="MISSION BRIEF">MISSION BRIEF</button>
-      <button data-quick="SIMULATED TERMINAL">SIMULATED TERMINAL</button>
-      <button data-quick="SITUATION REPORT">SITUATION REPORT</button>
-      <button data-quick="COMMANDER LOG">COMMANDER LOG</button>
-      <button data-quick="SLEEP MODE">SLEEP MODE</button>
-    </div>
-    <div class="log" id="log" aria-live="polite">[18:00:00] A.R.L. N.X. OVERDRIVE initialized.
-[18:00:01] Independent mode: ACTIVE.
-[18:00:02] Awaiting Commander input...</div>
-  </section>
-  <footer>ARCHITECT: COMMANDER IAN · CORE: N.X. OVERDRIVE · INTERFACE: TITANIUM REDLINE</footer>
+<section class="view active" id="dashboard">
+ <div class="hero"><div class="eyebrow">ADVANCED RESPONSE &amp; LOGIC</div><h2>WELCOME BACK, COMMANDER.</h2><p>Central command interface initialized. All local modules are standing by. Select a module or issue a command to begin.</p><div class="hero-actions"><button class="btn primary" onclick="showView('terminal')">OPEN TERMINAL ↗</button><button class="btn" onclick="showView('missions')">VIEW MISSIONS</button></div></div>
+ <div class="stats">
+  <div class="stat"><span>MISSIONS ACTIVE</span><strong id="missionCount">0</strong><em>LOCAL DATABASE</em></div>
+  <div class="stat"><span>LOG ENTRIES</span><strong id="logCount">0</strong><em>RECORDED</em></div>
+  <div class="stat"><span>ARCHIVES</span><strong id="archiveCount">0</strong><em>STORED LOCALLY</em></div>
+  <div class="stat"><span>SYSTEM UPTIME</span><strong id="uptime">00:00</strong><em>SESSION</em></div>
+ </div>
+ <div class="columns">
+  <div class="panel"><div class="panel-head"><h3>RECENT ACTIVITY</h3><span class="tag">LIVE LOCAL</span></div><div id="recentActivity"><div class="empty">No activity recorded yet.</div></div></div>
+  <div class="panel"><div class="panel-head"><h3>QUICK MODULES</h3><span class="tag">GEN 12</span></div><div class="module-grid">
+   <div class="module"><div class="symbol">⌘</div><strong>Terminal</strong><p>Execute system commands.</p></div><div class="module"><div class="symbol">▣</div><strong>Mission Control</strong><p>Track mission status.</p></div><div class="module"><div class="symbol">▤</div><strong>Commander Log</strong><p>Record important events.</p></div><div class="module"><div class="symbol">▧</div><strong>Archive</strong><p>Store notes and records.</p></div><div class="module"><div class="symbol">⌬</div><strong>Cyber Lab</strong><p>Run safe digital simulations.</p></div><div class="module"><div class="symbol">▥</div><strong>Monitor</strong><p>Inspect local system status.</p></div>
+  </div></div>
+ </div>
+</section>
+<section class="view" id="terminal">
+ <div class="hero"><div class="eyebrow">COMMAND INTERPRETER</div><h2>COMMAND TERMINAL</h2><p>Terminal lokal interaktif. Perintah diproses oleh JavaScript di halaman ini, bukan akses ke server atau perangkat lain.</p></div>
+ <div class="panel" style="margin-top:14px"><div class="panel-head"><h3>ROOT CONSOLE // ARL-SHELL</h3><span class="tag">READY</span></div><div class="terminal"><div class="terminal-output" id="terminalOutput"><span class="terminal-line">A.R.L. GEN 12 [Version 12.0.1]</span><br>Type <b>help</b> to list available commands.<br><br></div><form class="terminal-form" id="terminalForm"><input id="commandInput" autocomplete="off" placeholder="Enter command..." aria-label="Command"><button>RUN</button></form></div><p class="muted small">Commands: help, status, time, date, missions, logs, clear, whoami, quote, about</p></div>
+</section>
+<section class="view" id="missions">
+ <div class="hero"><div class="eyebrow">OPERATIONS CENTER</div><h2>MISSION CONTROL</h2><p>Tambahkan misi, pantau statusnya, dan tandai selesai. Data disimpan di browser ini.</p></div>
+ <div class="panel" style="margin-top:14px"><div class="panel-head"><h3>CREATE NEW MISSION</h3><span class="tag">TASK MANAGER</span></div><form id="missionForm" class="form-row"><input class="field" id="missionName" placeholder="Mission title..." required maxlength="90"><select class="field" id="missionPriority"><option>Normal</option><option>High</option><option>Critical</option></select><button class="btn primary">ADD MISSION +</button></form></div>
+ <div class="panel"><div class="panel-head"><h3>MISSION REGISTER</h3><span class="tag" id="missionTotal">0 ITEMS</span></div><div id="missionList"><div class="empty">No missions registered.</div></div></div>
+</section>
+<section class="view" id="planner">
+ <div class="hero"><div class="eyebrow">STRATEGIC WORKSPACE</div><h2>TACTICAL PLANNER</h2><p>Susun langkah kerja dan simpan rencana secara lokal.</p></div>
+ <div class="panel" style="margin-top:14px"><div class="panel-head"><h3>NEW PLAN</h3><span class="tag">PLANNING</span></div><form id="planForm"><input class="field" id="planTitle" placeholder="Plan title..." required maxlength="90"><textarea class="field" id="planBody" placeholder="Write objectives, steps, and notes..." style="margin-top:9px" required></textarea><button class="btn primary" style="margin-top:9px">SAVE PLAN</button></form></div>
+ <div class="panel"><div class="panel-head"><h3>SAVED PLANS</h3></div><div id="planList"><div class="empty">No plans saved.</div></div></div>
+</section>
+<section class="view" id="lab">
+ <div class="hero"><div class="eyebrow">SAFE SIMULATION ENVIRONMENT</div><h2>CYBER LAB</h2><p>Eksperimen visual dan simulasi sederhana. Tidak melakukan pemindaian jaringan atau tindakan terhadap sistem nyata.</p></div>
+ <div class="panel" style="margin-top:14px"><div class="panel-head"><h3>TEXT ENCODER / DECODER</h3><span class="tag">BASE64</span></div><textarea class="field" id="labInput" placeholder="Enter text to encode or decode..."></textarea><div class="hero-actions"><button class="btn primary" onclick="encodeText()">ENCODE</button><button class="btn" onclick="decodeText()">DECODE</button><button class="btn ghost" onclick="document.getElementById('labInput').value='';document.getElementById('labOutput').value=''">CLEAR</button></div><textarea class="field" id="labOutput" placeholder="Output..." readonly style="margin-top:10px"></textarea></div>
+ <div class="panel"><div class="panel-head"><h3>SECURE PASSWORD GENERATOR</h3><span class="tag">LOCAL ONLY</span></div><div class="form-row"><input class="field" id="passLength" type="number" min="8" max="64" value="16"><button class="btn primary" onclick="generatePassword()">GENERATE</button></div><input class="field" id="passwordOutput" readonly placeholder="Generated password..." style="margin-top:10px"><button class="btn" onclick="copyPassword()" style="margin-top:8px">COPY RESULT</button><p class="muted small">Gunakan password unik dan jangan bagikan kepada siapa pun.</p></div>
+</section>
+<section class="view" id="logs">
+ <div class="hero"><div class="eyebrow">COMMANDER RECORDS</div><h2>COMMANDER LOG</h2><p>Catat perkembangan, keputusan, dan kejadian penting.</p></div>
+ <div class="panel" style="margin-top:14px"><form id="logForm"><textarea class="field" id="logText" placeholder="Write a log entry..." required maxlength="500"></textarea><button class="btn primary" style="margin-top:9px">RECORD ENTRY</button></form></div>
+ <div class="panel"><div class="panel-head"><h3>LOG HISTORY</h3><button class="btn ghost" onclick="exportData()">EXPORT DATA</button></div><div id="logList"><div class="empty">No log entries.</div></div></div>
+</section>
+<section class="view" id="archive">
+ <div class="hero"><div class="eyebrow">LOCAL KNOWLEDGE STORAGE</div><h2>ARCHIVE SYSTEM</h2><p>Simpan catatan dan informasi yang ingin dibuka kembali.</p></div>
+ <div class="panel" style="margin-top:14px"><form id="archiveForm"><input class="field" id="archiveTitle" placeholder="Archive title..." required maxlength="90"><textarea class="field" id="archiveBody" placeholder="Archive content..." required style="margin-top:9px"></textarea><button class="btn primary" style="margin-top:9px">STORE ARCHIVE</button></form></div>
+ <div class="panel"><div class="panel-head"><h3>ARCHIVE INDEX</h3></div><div id="archiveList"><div class="empty">Archive is empty.</div></div></div>
+</section>
+<section class="view" id="database">
+ <div class="hero"><div class="eyebrow">STRUCTURED LOCAL RECORDS</div><h2>DATABASE</h2><p>Ringkasan data yang disimpan oleh modul A.R.L. pada browser ini.</p></div>
+ <div class="panel" style="margin-top:14px"><div class="panel-head"><h3>DATABASE OVERVIEW</h3><button class="btn" onclick="exportData()">EXPORT JSON</button></div><div id="databaseInfo"></div><p class="muted small">Data tersimpan di localStorage. Data tidak otomatis tersinkron ke perangkat lain.</p></div>
+ <div class="panel"><h3>DATA MANAGEMENT</h3><p class="muted small">Buat cadangan sebelum menghapus data. Penghapusan tidak dapat dibatalkan.</p><div class="hero-actions"><button class="btn" onclick="document.getElementById('importFile').click()">IMPORT JSON</button><button class="btn danger" onclick="resetData()">RESET ALL DATA</button></div><input type="file" id="importFile" accept="application/json" hidden></div>
+</section>
+<section class="view" id="monitor">
+ <div class="hero"><div class="eyebrow">DIAGNOSTICS</div><h2>SYSTEM MONITOR</h2><p>Informasi runtime browser dan status modul lokal. Angka ini bukan pengukuran perangkat keras.</p></div>
+ <div class="panel" style="margin-top:14px"><div class="list-item"><span>Application status</span><b class="good">ONLINE</b></div><div class="list-item"><span>Storage API</span><b id="storageStatus">CHECKING</b></div><div class="list-item"><span>Browser language</span><b id="browserLang">-</b></div><div class="list-item"><span>Screen resolution</span><b id="resolution">-</b></div><div class="list-item"><span>Network connection</span><b id="networkStatus">-</b></div><div class="list-item"><span>Current session</span><b id="monitorUptime">00:00:00</b></div><div class="list-item"><span>Local records</span><b id="recordCount">0</b></div><div class="meter"><i id="storageMeter"></i></div><p class="muted small">Storage bar is a visual indicator, not a precise disk-capacity measurement.</p></div>
+</section>
 </main>
+</div>
+<footer><div class="beta">BETA</div><p class="made">made by ian</p><div class="credit">A.R.L. GEN 12 // N.X. OVERDRIVE</div></footer>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="confirmModal"><div class="modal-box"><h3>CONFIRM RESET</h3><p class="muted small">Semua misi, rencana, log, dan arsip lokal akan dihapus dari browser ini.</p><div class="hero-actions"><button class="btn danger" id="confirmReset">RESET DATA</button><button class="btn ghost" onclick="closeModal()">CANCEL</button></div></div></div>
 <script>
-
-const bootScreen=document.getElementById('bootScreen');
-const bootLines=document.getElementById('bootLines');
-const bootFill=document.getElementById('bootFill');
-const bootPercent=document.getElementById('bootPercent');
-const bootStatus=document.getElementById('bootStatus');
-const bootSteps=[
-  ['Checking system environment','ok'],
-  ['Loading N.X. OVERDRIVE core','ok'],
-  ['Installing REDLINE interface plugins','ok'],
-  ['Installing command processor module','ok'],
-  ['Installing tactical analysis module','ok'],
-  ['Installing safe cyber lab package','ok'],
-  ['Loading mission control extension','ok'],
-  ['Connecting local archive','ok'],
-  ['Verifying module integrity','ok'],
-  ['Synchronizing dashboard components','ok'],
-  ['All modules initialized','ok']
-];
-let bootIndex=0;
-let bootTimer=null;
-function finishBoot(){
-  if(bootTimer) clearInterval(bootTimer);
-  bootFill.style.width='100%';bootPercent.textContent='100%';
-  bootStatus.textContent='INITIALIZATION COMPLETE';
-  bootScreen.classList.add('done');
-  setTimeout(()=>bootScreen.remove(),750);
-}
-function addBootLine(message,type){
-  const line=document.createElement('div');line.className='boot-line';
-  const stamp=document.createElement('span');stamp.className='tag';stamp.textContent='[INSTALL] ';
-  const body=document.createElement('span');body.className=type==='ok'?'ok':'';
-  body.textContent=message+(type==='ok'?' ........ OK':'');
-  line.append(stamp,body);bootLines.appendChild(line);bootLines.scrollTop=bootLines.scrollHeight;
-}
-function advanceBoot(){
-  if(bootIndex>=bootSteps.length){finishBoot();return}
-  const [message,type]=bootSteps[bootIndex];
-  addBootLine(message,type);
-  bootIndex++;
-  const percent=Math.round((bootIndex/bootSteps.length)*100);
-  bootFill.style.width=percent+'%';bootPercent.textContent=percent+'%';
-  bootStatus.textContent=percent<100?'INSTALLING MODULES...':'FINALIZING SYSTEM...';
-  if(bootIndex>=bootSteps.length){bootTimer=setTimeout(finishBoot,650);return}
-}
-bootTimer=setInterval(advanceBoot,430);
-document.getElementById('skipBoot').addEventListener('click',finishBoot);
-
-const log=document.getElementById('log');
-const input=document.getElementById('commandInput');
-function run(command){
-  const clean=command.trim();
-  if(!clean)return;
-  const now=new Date().toLocaleTimeString();
-  let response='Command received. Local simulation logged; no external systems were accessed.';
-  const c=clean.toUpperCase();
-  if(c.includes('DIAGNOSTIC')) response='Diagnostics complete: core ONLINE · processor READY · interface STABLE · external access NONE.';
-  else if(c.includes('MISSION')) response='Mission Control opened. No active mission loaded.';
-  else if(c.includes('CYBER')) response='Cyber Lab opened in safe learning simulation mode.';
-  else if(c.includes('SITUATION')) response='Situation analysis module ready. Awaiting scenario data.';
-  else if(c.includes('COMMANDER LOG')) response='Commander Log opened. New local entry recorded.';
-  else if(c.includes('ARCHIVE')) response='Archive opened. Demo archive contains no saved external records.';
-  else if(c.includes('SLEEP')) response='Sleep mode requested. Demo remains available; refresh to reset the interface.';
-  else if(c.includes('CONTROL')) response='System Control opened. Interface settings are local to this page.';
-  log.textContent += `\n[${now}] > ${clean}\n[${now}] ${response}`;
-  log.scrollTop=log.scrollHeight;
-  input.value='';
-}
-document.getElementById('commandForm').addEventListener('submit',e=>{e.preventDefault();run(input.value)});
-document.querySelectorAll('[data-command]').forEach(b=>b.addEventListener('click',()=>run(b.dataset.command)));
-document.querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>run(b.dataset.quick)));
+const KEY='arl_gen12_data_v1', started=Date.now();
+const defaults=()=>({missions:[],plans:[],logs:[],archives:[]});
+let db=loadData();
+function loadData(){try{return {...defaults(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return defaults()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));renderAll()}catch(e){toast('Storage unavailable. Data may not persist.')}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2300)}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='database')renderDatabase();if(id==='monitor')renderMonitor();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function stamp(){return new Date().toLocaleString('id-ID',{dateStyle:'short',timeStyle:'short'})}
+function addLog(text,system=false){db.logs.unshift({id:Date.now()+Math.random(),text,at:stamp(),system});db.logs=db.logs.slice(0,250);save()}
+document.getElementById('missionForm').addEventListener('submit',e=>{e.preventDefault();db.missions.unshift({id:Date.now(),title:document.getElementById('missionName').value.trim(),priority:document.getElementById('missionPriority').value,status:'ACTIVE',at:stamp()});e.target.reset();addLog('Mission created: '+db.missions[0].title,true);toast('Mission registered.')});
+function missionAction(id,action){const m=db.missions.find(x=>x.id===id);if(!m)return;if(action==='done')m.status='COMPLETED';if(action==='delete')db.missions=db.missions.filter(x=>x.id!==id);addLog('Mission '+(action==='done'?'completed: ':'deleted: ')+m.title,true);save()}
+document.getElementById('planForm').addEventListener('submit',e=>{e.preventDefault();db.plans.unshift({id:Date.now(),title:document.getElementById('planTitle').value.trim(),body:document.getElementById('planBody').value.trim(),at:stamp()});e.target.reset();addLog('Tactical plan saved.',true);toast('Plan saved.')});
+document.getElementById('logForm').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('logText').value.trim();if(!v)return;addLog(v);e.target.reset();toast('Log recorded.')});
+document.getElementById('archiveForm').addEventListener('submit',e=>{e.preventDefault();db.archives.unshift({id:Date.now(),title:document.getElementById('archiveTitle').value.trim(),body:document.getElementById('archiveBody').value.trim(),at:stamp()});e.target.reset();addLog('Archive stored: '+db.archives[0].title,true);toast('Archive stored.')});
+function deleteItem(type,id){if(!confirm('Delete this record?'))return;db[type]=db[type].filter(x=>x.id!==id);save();toast('Record deleted.')}
+function renderAll(){renderMissions();renderPlans();renderLogs();renderArchives();renderDashboard();renderDatabase()}
+function renderMissions(){const el=document.getElementById('missionList');document.getElementById('missionTotal').textContent=db.missions.length+' ITEMS';el.innerHTML=db.missions.length?db.missions.map(m=>`<div class="list-item"><div><b>${esc(m.title)}</b><small>${esc(m.at)} · ${esc(m.priority)} · <span class="${m.status==='COMPLETED'?'good':''}">${m.status}</span></small></div><div>${m.status!=='COMPLETED'?`<button class="btn" onclick="missionAction(${m.id},'done')">DONE</button>`:''} <button class="btn ghost" onclick="missionAction(${m.id},'delete')">×</button></div></div>`).join(''):'<div class="empty">No missions registered.</div>'}
+function renderPlans(){document.getElementById('planList').innerHTML=db.plans.length?db.plans.map(p=>`<div class="list-item"><div><b>${esc(p.title)}</b><small>${esc(p.at)}<br>${esc(p.body).replace(/\n/g,'<br>')}</small></div><button class="btn ghost" onclick="deleteItem('plans',${p.id})">×</button></div>`).join(''):'<div class="empty">No plans saved.</div>'}
+function renderLogs(){document.getElementById('logList').innerHTML=db.logs.length?db.logs.map(l=>`<div class="list-item"><div><b>${esc(l.text)}</b><small>${esc(l.at)} ${l.system?'· SYSTEM':''}</small></div><button class="btn ghost" onclick="deleteItem('logs',${l.id})">×</button></div>`).join(''):'<div class="empty">No log entries.</div>'}
+function renderArchives(){document.getElementById('archiveList').innerHTML=db.archives.length?db.archives.map(a=>`<div class="list-item"><div><b>${esc(a.title)}</b><small>${esc(a.at)}<br>${esc(a.body).replace(/\n/g,'<br>')}</small></div><button class="btn ghost" onclick="deleteItem('archives',${a.id})">×</button></div>`).join(''):'<div class="empty">Archive is empty.</div>'}
+function renderDashboard(){document.getElementById('missionCount').textContent=db.missions.filter(m=>m.status==='ACTIVE').length;document.getElementById('logCount').textContent=db.logs.length;document.getElementById('archiveCount').textContent=db.archives.length;document.getElementById('recentActivity').innerHTML=db.logs.slice(0,5).map(l=>`<div class="activity"><b>${esc(l.at)}</b><span>${esc(l.text)}</span></div>`).join('')||'<div class="empty">No activity recorded yet.</div>'}
+function renderDatabase(){const el=document.getElementById('databaseInfo');if(!el)return;el.innerHTML=['missions','plans','logs','archives'].map(k=>`<div class="list-item"><span>${k.toUpperCase()}</span><b>${db[k].length} RECORDS</b></div>`).join('')}
+function renderMonitor(){document.getElementById('storageStatus').textContent=(()=>{try{localStorage.setItem('__arl_test','1');localStorage.removeItem('__arl_test');return 'AVAILABLE'}catch(e){return 'UNAVAILABLE'}})();document.getElementById('browserLang').textContent=navigator.language||'Unknown';document.getElementById('resolution').textContent=screen.width+' × '+screen.height;document.getElementById('networkStatus').textContent=navigator.onLine?'ONLINE':'OFFLINE';document.getElementById('recordCount').textContent=db.missions.length+db.plans.length+db.logs.length+db.archives.length;document.getElementById('storageMeter').style.width=Math.min(100,10+(document.getElementById('recordCount').textContent*2))+'%'}
+function updateClock(){const d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString('id-ID');const sec=Math.floor((Date.now()-started)/1000);const h=String(Math.floor(sec/3600)).padStart(2,'0'),m=String(Math.floor(sec%3600/60)).padStart(2,'0'),s=String(sec%60).padStart(2,'0');document.getElementById('uptime').textContent=h+':'+m;const mon=document.getElementById('monitorUptime');if(mon)mon.textContent=h+':'+m+':'+s}
+setInterval(updateClock,1000);updateClock();
+const out=document.getElementById('terminalOutput');
+function printLine(text,cls=''){const d=document.createElement('div');if(cls)d.className=cls;d.textContent=text;out.appendChild(d);out.scrollTop=out.scrollHeight}
+function runCommand(raw){const c=raw.trim(),p=c.toLowerCase();if(!c)return;printLine('COMMAND > '+c,'terminal-line');let response='';
+switch(p){case 'help':response='AVAILABLE COMMANDS\nhelp       Show command list\nstatus     System status\n time      Current time\ndate       Current date\nmissions   List missions\nlogs       Show recent logs\nwhoami     Current operator\nquote      Random system quote\nclear      Clear terminal\nabout      About A.R.L.';break;
+case 'status':response='A.R.L. GEN 12: ONLINE\nLocal storage: '+(function(){try{localStorage.setItem('_t','1');localStorage.removeItem('_t');return 'AVAILABLE'}catch(e){return 'UNAVAILABLE'}})()+'\nActive missions: '+db.missions.filter(m=>m.status==='ACTIVE').length+'\nStored logs: '+db.logs.length;break;
+case 'time':response=new Date().toLocaleTimeString('id-ID');break;case 'date':response=new Date().toLocaleDateString('id-ID',{dateStyle:'full'});break;
+case 'missions':response=db.missions.length?db.missions.map(m=>`[${m.status}] ${m.title} (${m.priority})`).join('\n'):'No missions registered.';break;
+case 'logs':response=db.logs.slice(0,8).map(l=>`[${l.at}] ${l.text}`).join('\n')||'No logs available.';break;
+case 'whoami':response='OPERATOR: COMMANDER IAN\nACCESS: COMMANDER\nSYSTEM: A.R.L. GEN 12';break;
+case 'quote':response=['Systems are only as reliable as their design.','Stay sharp. Verify before execution.','Every mission begins with a clear objective.'][Math.floor(Math.random()*3)];break;
+case 'about':response='A.R.L. // ADVANCED RESPONSE & LOGIC\nGEN 12 — N.X. OVERDRIVE\nA local browser-based command dashboard.';break;
+case 'clear':out.innerHTML='';return;
+default:response='Unknown command: '+c+'\nType "help" to see available commands.'}
+printLine(response);addLog('Terminal command: '+c,true)}
+document.getElementById('terminalForm').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('commandInput');runCommand(input.value);input.value=''});
+function encodeText(){try{document.getElementById('labOutput').value=btoa(unescape(encodeURIComponent(document.getElementById('labInput').value)));toast('Text encoded.')}catch(e){toast('Encoding failed.')}}
+function decodeText(){try{document.getElementById('labOutput').value=decodeURIComponent(escape(atob(document.getElementById('labInput').value.trim())));toast('Text decoded.')}catch(e){toast('Invalid Base64 input.')}}
+function generatePassword(){const n=Math.max(8,Math.min(64,Number(document.getElementById('passLength').value)||16));const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*+-_';let a=new Uint32Array(n);crypto.getRandomValues(a);document.getElementById('passwordOutput').value=Array.from(a,x=>chars[x%chars.length]).join('')}
+function copyPassword(){const v=document.getElementById('passwordOutput').value;if(!v)return toast('Generate a password first.');if(navigator.clipboard&&location.protocol==='https:')navigator.clipboard.writeText(v).then(()=>toast('Copied.')).catch(()=>toast('Copy not available.'));else{document.getElementById('passwordOutput').select();document.execCommand('copy');toast('Copied.')}}
+function exportData(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='arl-gen12-backup.json';a.click();URL.revokeObjectURL(url);toast('Backup exported.')}
+document.getElementById('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());for(const k of ['missions','plans','logs','archives'])if(!Array.isArray(obj[k]))throw Error('Invalid format');db=obj;save();toast('Backup imported.')}catch(err){toast('Invalid backup file.')}e.target.value=''});
+function resetData(){document.getElementById('confirmModal').classList.add('show')}
+function closeModal(){document.getElementById('confirmModal').classList.remove('show')}
+document.getElementById('confirmReset').addEventListener('click',()=>{db=defaults();save();closeModal();toast('Local data reset.')});
+renderAll();renderMonitor();
+window.addEventListener('online',()=>{if(document.getElementById('networkStatus'))document.getElementById('networkStatus').textContent='ONLINE'});
+window.addEventListener('offline',()=>{if(document.getElementById('networkStatus'))document.getElementById('networkStatus').textContent='OFFLINE'});
 </script>
 </body>
 </html>
