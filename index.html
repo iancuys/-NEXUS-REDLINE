@@ -1,531 +1,327 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080808">
-<title>A.R.L. GEN 12.2 // N.X. OVERDRIVE</title>
+<title>A.R.L. GEN 12.5 | N.X. OVERDRIVE</title>
 <style>
-:root{--red:#ff3030;--red2:#9f1717;--bg:#070707;--panel:#101010;--muted:#929292;--line:#381313;--green:#62e6a0}
+:root{--r:#ff3030;--bg:#080808;--p:#111;--line:#481719;--muted:#999;--green:#5cff9d}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(circle at 75% 0%,#260707 0,transparent 32%),var(--bg);color:#eee;font:14px/1.5 Arial,Helvetica,sans-serif}
+body{margin:0;background:radial-gradient(ellipse at top,#26090d,transparent 55%),var(--bg);color:#eee;font:14px Arial,sans-serif}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.topbar{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid var(--red2);background:#080808ed;position:sticky;top:0;z-index:20;backdrop-filter:blur(10px)}
-.brand{font-weight:900;letter-spacing:3px;color:var(--red);font-size:18px;text-shadow:0 0 14px #a00}
-.brand small{display:block;color:#aaa;font-size:9px;letter-spacing:3px;font-weight:400}
-.topright{display:flex;align-items:center;gap:14px;color:#aaa;font-size:12px}
-.dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 10px var(--green);margin-right:6px}
-.layout{display:grid;grid-template-columns:225px minmax(0,1fr);min-height:calc(100vh - 64px)}
-.sidebar{border-right:1px solid var(--line);padding:18px 12px;background:#090909}
-.nav-label{font-size:10px;letter-spacing:2px;color:#777;padding:12px 10px 7px}
-.navbtn{display:flex;width:100%;align-items:center;gap:10px;padding:11px 12px;margin:3px 0;background:transparent;border:1px solid transparent;color:#bbb;text-align:left;border-radius:6px}
-.navbtn:hover,.navbtn.active{border-color:#7e1b1b;background:#210909;color:#fff}
-.navbtn.active{box-shadow:inset 3px 0 var(--red);color:var(--red)}
-.sidebar-foot{margin:25px 8px 0;padding-top:14px;border-top:1px solid var(--line);font-size:10px;color:#777;line-height:1.8}
-main{padding:24px;max-width:1500px;width:100%;margin:auto}
-.page{display:none;animation:fade .25s ease}
-.page.active{display:block}
-@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
-.pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px}
-h1{font-size:23px;margin:0;color:#fff;letter-spacing:2px}
-.eyebrow{color:var(--red);font-size:10px;letter-spacing:3px;margin-bottom:5px}
-.sub{color:var(--muted);font-size:12px;margin:5px 0 0}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.panel,.stat{background:linear-gradient(145deg,#121212,#0b0b0b);border:1px solid var(--line);border-radius:9px;padding:17px;min-width:0}
-.panel{margin-bottom:14px}
-.panel h2{font-size:12px;letter-spacing:2px;color:var(--red);margin:0 0 14px}
-.stat .k{font-size:10px;color:#888;letter-spacing:1.5px}
-.stat .v{font-size:25px;color:#fff;font-weight:700;margin-top:7px}
-.stat .hint{font-size:10px;color:var(--red);margin-top:3px}
-.bigclock{font-size:clamp(30px,5vw,48px);color:var(--red);font-weight:800;letter-spacing:2px;text-shadow:0 0 20px #5e1010}
-.muted{color:var(--muted)}
-.red{color:var(--red)}
-.green{color:var(--green)}
-.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.between{justify-content:space-between}
-.btn{border:1px solid var(--red2);background:#210909;color:#ff7777;padding:9px 13px;border-radius:5px;font-size:11px;letter-spacing:.7px}
-.btn:hover{background:var(--red);color:#080808}
-.btn.secondary{border-color:#444;background:#171717;color:#ccc}
-.btn.danger{border-color:#a22;background:#260808;color:#ff7777}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-.field,textarea,select{width:100%;background:#070707;color:#eee;border:1px solid #552020;border-radius:5px;padding:10px;margin:5px 0 10px}
-textarea{min-height:90px;resize:vertical}
-label{display:block;color:#aaa;font-size:11px;margin-top:7px}
-.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.terminal{background:#030303;border:1px solid #421515;border-radius:6px;padding:13px;height:280px;overflow:auto;color:#ff7777;font:12px/1.7 Consolas,monospace;white-space:pre-wrap}
-.terminal-line{display:flex;gap:8px}
-.terminal-line input{flex:1;min-width:0;background:#050505;border:1px solid #552020;color:#fff;padding:11px;border-radius:5px}
-.item{padding:12px;border:1px solid #321313;border-radius:6px;margin:8px 0;background:#0a0a0a}
-.item-title{font-weight:700;color:#eee}
-.item-meta{font-size:10px;color:#888;margin-top:4px}
-.item-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
-.badge{font-size:9px;padding:3px 7px;border:1px solid #692020;color:#ff7777;border-radius:20px}
-.feed{max-height:230px;overflow:auto;font:11px/1.8 Consolas,monospace;color:#aaa}
-.feed div{border-bottom:1px solid #241010;padding:4px 0}
-.progress{height:6px;background:#292020;border-radius:10px;overflow:hidden;margin:8px 0}
-.progress span{display:block;height:100%;background:var(--red);box-shadow:0 0 10px red}
-.reactor{width:100px;height:100px;border:1px solid #a51d1d;border-radius:50%;margin:4px auto 12px;display:grid;place-items:center;position:relative;box-shadow:0 0 25px #4c0808,inset 0 0 22px #5d0808;animation:pulse 3s infinite}
-.reactor:before,.reactor:after{content:"";position:absolute;border:1px solid #6d1717;border-radius:50%;inset:9px;animation:spin 8s linear infinite}
-.reactor:after{inset:19px;animation-direction:reverse;animation-duration:5s}
-.reactor b{color:var(--red);font-size:23px;z-index:1}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{50%{box-shadow:0 0 38px #8b1010,inset 0 0 30px #780909}}
-.tablelike{width:100%;border-collapse:collapse;font-size:11px}
-.tablelike th,.tablelike td{text-align:left;padding:9px;border-bottom:1px solid #321313}
-.tablelike th{color:var(--red)}
-.empty{padding:20px;text-align:center;color:#777;font-size:12px}
-footer{text-align:center;padding:40px 12px 24px;border-top:1px solid var(--line);margin-top:28px}
-.beta{font-family:Impact,"Arial Black",sans-serif;font-size:clamp(65px,15vw,112px);line-height:.78;letter-spacing:5px;color:var(--red);text-shadow:0 0 20px #a00;margin:0}
-.made{font-size:13px;color:#ddd;margin:0;line-height:1}
-.footcap{font-size:9px;letter-spacing:4px;color:var(--red);margin-top:14px}
-#boot{position:fixed;inset:0;background:#030303;z-index:1000;display:grid;place-items:center;text-align:center;transition:opacity .8s}
-.bootbox{width:min(420px,88vw)}
-.bootlogo{font-size:clamp(65px,14vw,100px);font-weight:900;letter-spacing:12px;color:var(--red);text-shadow:0 0 30px red;margin:0}
-.bootline{height:5px;background:#261111;margin:28px 0 12px}
-#bootbar{height:100%;width:0;background:var(--red);box-shadow:0 0 15px red}
-#bootmsg{font-size:10px;letter-spacing:3px;color:#aaa;min-height:16px}
-#bootenter{margin-top:20px}
-#toast{position:fixed;right:18px;bottom:18px;z-index:2000;background:#160707;border:1px solid var(--red);color:#ffaaaa;padding:12px 16px;border-radius:6px;max-width:300px;display:none;box-shadow:0 0 18px #400}
-.mobile-menu{display:none}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:190px minmax(0,1fr)}}
-@media(max-width:680px){.layout{display:block}.sidebar{display:none;position:fixed;z-index:30;top:64px;bottom:0;width:250px;overflow:auto;box-shadow:10px 0 30px #000}.sidebar.open{display:block}.mobile-menu{display:inline-block}.topbar{padding:0 13px}.topright{gap:7px;font-size:10px}main{padding:16px 12px}.grid,.grid.two{grid-template-columns:1fr}.pagehead{align-items:flex-start;flex-direction:column}.formgrid{grid-template-columns:1fr}}
+header{height:65px;position:sticky;top:0;z-index:10;background:#090909ee;border-bottom:1px solid var(--r);display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.logo{font-size:20px;font-weight:900;letter-spacing:3px;color:var(--r);text-shadow:0 0 12px #a00}
+.logo small{display:block;font-size:9px;color:#aaa;letter-spacing:3px}
+#clock{color:var(--r);font-family:monospace}
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 65px)}
+aside{background:#090909;border-right:1px solid var(--line);padding:14px}
+.navtitle{font-size:10px;color:#777;letter-spacing:2px;padding:14px 8px 6px}
+.nav{width:100%;padding:11px;text-align:left;color:#bbb;background:transparent;border:1px solid transparent;border-radius:5px;margin:2px 0}
+.nav:hover,.nav.active{background:#26090d;border-color:#8d2020;color:var(--r)}
+main{padding:23px;max-width:1500px;width:100%;margin:auto}
+.page{display:none}.page.active{display:block;animation:fade .2s}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+h1{font-size:23px;letter-spacing:2px;margin:0}
+h2{font-size:12px;color:var(--r);letter-spacing:2px;margin:0 0 13px}
+.sub{color:var(--muted);font-size:12px;margin:7px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.panel,.stat{background:linear-gradient(140deg,#171112,#0b0b0b);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:13px;min-width:0}
+.stat small{color:#888;letter-spacing:1px}.stat strong{display:block;font-size:26px;margin-top:8px}
+.red{color:var(--r)}.green{color:var(--green)}.muted{color:var(--muted)}
+.btn{background:#25090c;border:1px solid #9d2929;color:#ff7777;padding:9px 13px;border-radius:5px;font-size:11px;margin:3px}
+.btn:hover{background:var(--r);color:#080808}
+.btn.gray{background:#171717;border-color:#444;color:#ddd}
+.field,textarea,select{width:100%;background:#070707;color:white;border:1px solid #632020;padding:10px;border-radius:5px;margin:5px 0 10px}
+textarea{min-height:85px;resize:vertical}
+label{font-size:11px;color:#aaa}
+.item{border:1px solid #421719;background:#0b0b0b;padding:12px;border-radius:6px;margin:8px 0}
+.item small{display:block;color:#888;margin-top:5px}
+.actions{margin-top:9px}
+.terminal{height:280px;overflow:auto;background:#030303;border:1px solid #752020;border-radius:6px;padding:12px;color:#ff7777;font:12px/1.7 monospace;white-space:pre-wrap}
+.terminalrow{display:flex;gap:7px}.terminalrow input{flex:1;min-width:0;background:#050505;color:white;border:1px solid #632020;padding:11px}
+.feed{max-height:210px;overflow:auto;font:11px/1.8 monospace;color:#aaa}
+.feed div{border-bottom:1px solid #291010;padding:4px}
+.clock{font-size:clamp(32px,5vw,48px);font-weight:900;color:var(--r);letter-spacing:2px}
+.reactor{width:100px;height:100px;border:1px solid var(--r);border-radius:50%;display:grid;place-items:center;margin:12px auto;box-shadow:0 0 25px #700;animation:pulse 3s infinite}
+.reactor b{font-size:24px;color:var(--r)}
+@keyframes pulse{50%{box-shadow:0 0 40px #a00}}
+.modulegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.module{border:1px solid #592024;background:#100c0d;color:#ddd;text-align:left;padding:15px;border-radius:7px;min-height:120px}
+.module:hover{border-color:var(--r);box-shadow:0 0 15px #a001}
+.module strong{display:block;color:var(--r);margin:8px 0;font-size:12px}
+.module small{color:#999;line-height:1.5}
+.map{border:1px solid #481719;background:linear-gradient(#3b151533 1px,transparent 1px),linear-gradient(90deg,#3b151533 1px,transparent 1px),#080808;background-size:28px 28px;min-height:200px;padding:25px;text-align:center;border-radius:7px}
+.node{display:inline-block;border:1px solid #9d2929;background:#20090b;color:#ff7777;padding:10px;margin:8px;border-radius:5px;font:11px monospace}
+.node.on{background:#571014;box-shadow:0 0 14px #900}
+.bar{height:6px;background:#332020;border-radius:9px;margin:8px 0}.bar span{display:block;height:100%;background:var(--r);width:70%}
+footer{text-align:center;border-top:1px solid var(--line);padding:40px 10px 24px;margin-top:35px}
+.beta{font-family:Impact,"Arial Black",sans-serif;font-size:clamp(65px,15vw,112px);line-height:.78;letter-spacing:5px;color:var(--r);text-shadow:0 0 20px #900;margin:0}
+.made{font-size:13px;margin:0;line-height:1;color:#ddd}
+.caption{font-size:9px;letter-spacing:4px;color:var(--r);margin-top:14px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);gap:5px;padding:8px}.navtitle{display:none}.nav{width:auto;white-space:nowrap;font-size:11px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.modulegrid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:15px}}
+@media(max-width:480px){.grid.two,.modulegrid{grid-template-columns:1fr}.topright{font-size:9px}}
 </style>
 </head>
 <body>
-
-<div id="boot">
-  <div class="bootbox">
-    <h1 class="bootlogo">A.R.L.</h1>
-    <div class="eyebrow">GEN 12.2 // N.X. OVERDRIVE</div>
-    <div class="bootline"><div id="bootbar"></div></div>
-    <div id="bootmsg">INITIALIZING CORE...</div>
-    <button class="btn" id="bootenter" disabled onclick="enterSystem()">INITIALIZING...</button>
-  </div>
-</div>
-
-<div class="topbar">
-  <button class="btn mobile-menu" onclick="toggleSidebar()">☰</button>
-  <div class="brand">A.R.L. <small>ADVANCED RESPONSE & LOGIC</small></div>
-  <div class="topright"><span><i class="dot"></i>LOCAL CORE ONLINE</span><span id="topclock">--:--:--</span></div>
-</div>
+<header>
+ <div class="logo">A.R.L.<small>GEN 12.5 // N.X. OVERDRIVE</small></div>
+ <div class="topright"><span class="green">● SYSTEM ONLINE</span> <span id="clock">00:00:00</span></div>
+</header>
 
 <div class="layout">
-<aside class="sidebar" id="sidebar">
-  <div class="nav-label">MAIN SYSTEM</div>
-  <button class="navbtn active" data-page="dashboard" onclick="showPage('dashboard',this)">◈ Dashboard</button>
-  <button class="navbtn" data-page="terminal" onclick="showPage('terminal',this)">⌘ Command Terminal</button>
-  <button class="navbtn" data-page="missions" onclick="showPage('missions',this)">▣ Mission Control</button>
-  <button class="navbtn" data-page="planner" onclick="showPage('planner',this)">⌖ Tactical Planner</button>
-  <div class="nav-label">TOOLS & RECORDS</div>
-  <button class="navbtn" data-page="cyberlab" onclick="showPage('cyberlab',this)">⌬ Cyber Lab</button>
-  <button class="navbtn" data-page="logs" onclick="showPage('logs',this)">▤ Commander Log</button>
-  <button class="navbtn" data-page="archive" onclick="showPage('archive',this)">▧ Archive System</button>
-  <button class="navbtn" data-page="database" onclick="showPage('database',this)">▦ Database</button>
-  <div class="nav-label">SYSTEM</div>
-  <button class="navbtn" data-page="monitor" onclick="showPage('monitor',this)">◉ System Monitor</button>
-  <button class="navbtn" data-page="voice" onclick="showPage('voice',this)">◖ JARVIS Voice</button>
-  <div class="sidebar-foot">A.R.L. GEN 12.2<br>BUILD: N.X. OVERDRIVE<br>MODE: LOCAL SIMULATION</div>
+<aside>
+ <div class="navtitle">MAIN SYSTEM</div>
+ <button class="nav active" data-page="dashboard">◈ Dashboard</button>
+ <button class="nav" data-page="command">⌘ Command Center</button>
+ <button class="nav" data-page="terminal">▣ Terminal</button>
+ <button class="nav" data-page="missions">◆ Mission Control</button>
+ <button class="nav" data-page="planner">▤ Tactical Planner</button>
+ <div class="navtitle">OPERATIONS</div>
+ <button class="nav" data-page="cyber">⬡ Cyber Operations</button>
+ <button class="nav" data-page="lab">⚗ Cyber Lab</button>
+ <button class="nav" data-page="monitor">◉ System Monitor</button>
+ <div class="navtitle">DATA SYSTEM</div>
+ <button class="nav" data-page="logs">▤ Commander Log</button>
+ <button class="nav" data-page="archive">▣ Archive</button>
+ <button class="nav" data-page="database">▥ Database</button>
+ <button class="nav" data-page="voice">◖ JARVIS Voice</button>
 </aside>
 
 <main>
-<section class="page active" id="page-dashboard">
-  <div class="pagehead"><div><div class="eyebrow">COMMANDER INTERFACE</div><h1>COMMAND CENTER</h1><p class="sub">Welcome back, Commander Ian.</p></div><span class="badge">GEN 12.2 BETA</span></div>
+<section class="page active" id="dashboard">
+ <div class="eyebrow">COMMANDER INTERFACE / OVERVIEW</div>
+ <h1>COMMAND DASHBOARD</h1>
+ <p class="sub">Advanced Response & Logic // Main System</p>
+ <div class="grid">
+  <div class="stat"><small>SYSTEM STATUS</small><strong class="green">ONLINE</strong></div>
+  <div class="stat"><small>ACTIVE MISSIONS</small><strong id="missionCount">0</strong></div>
+  <div class="stat"><small>ARCHIVE RECORDS</small><strong id="archiveCount">0</strong></div>
+  <div class="stat"><small>SESSION UPTIME</small><strong id="uptime">00:00</strong></div>
+ </div>
+ <div class="grid two">
   <div class="panel">
-    <div class="grid two">
-      <div><div class="eyebrow">LOCAL TIME</div><div class="bigclock" id="dashclock">00:00:00</div><div class="muted" id="dashdate"></div><p class="status green">● CORE STATUS: OPERATIONAL</p></div>
-      <div style="text-align:center"><div class="reactor"><b>ARL</b></div><div class="eyebrow">N.X. REACTOR CORE</div><div class="muted" id="uptime">SESSION UPTIME: 00:00:00</div></div>
-    </div>
+   <h2>REACTOR CORE</h2>
+   <div class="reactor"><b>ARL</b></div>
+   <center class="green">● REACTOR STABLE</center>
   </div>
-  <div class="grid">
-    <div class="stat"><div class="k">ACTIVE MISSIONS</div><div class="v" id="statMissions">0</div><div class="hint">MISSION CONTROL</div></div>
-    <div class="stat"><div class="k">TACTICAL PLANS</div><div class="v" id="statPlans">0</div><div class="hint">PLANNER DATABASE</div></div>
-    <div class="stat"><div class="k">COMMANDER LOGS</div><div class="v" id="statLogs">0</div><div class="hint">PERSONAL RECORDS</div></div>
-    <div class="stat"><div class="k">ARCHIVE RECORDS</div><div class="v" id="statArchives">0</div><div class="hint">LOCAL STORAGE</div></div>
+  <div class="panel">
+   <h2>LIVE SYSTEM FEED</h2>
+   <div class="feed" id="feed"></div>
   </div>
-  <div class="grid two" style="margin-top:14px">
-    <div class="panel"><div class="row between"><h2>LIVE SYSTEM FEED</h2><span class="badge">LIVE</span></div><div class="feed" id="systemFeed"></div></div>
-    <div class="panel"><h2>QUICK ACCESS</h2><div class="row"><button class="btn" onclick="showPage('terminal')">OPEN TERMINAL</button><button class="btn" onclick="showPage('missions')">NEW MISSION</button><button class="btn" onclick="showPage('voice')">VOICE SYSTEM</button></div><p class="sub">Local simulation environment. No external system access is performed.</p></div>
+ </div>
+ <div class="panel">
+  <h2>QUICK ACCESS</h2>
+  <button class="btn" onclick="showPage('command')">COMMAND CENTER</button>
+  <button class="btn" onclick="showPage('missions')">MISSIONS</button>
+  <button class="btn" onclick="showPage('cyber')">CYBER OPS</button>
+  <button class="btn" onclick="showPage('terminal')">TERMINAL</button>
+ </div>
+</section>
+
+<section class="page" id="command">
+ <div class="eyebrow">INTERACTIVE CONTROL SYSTEM</div><h1>COMMAND CENTER</h1>
+ <p class="sub">Local module control and mission deployment simulation.</p>
+ <div class="grid">
+  <div class="stat"><small>MODULES ONLINE</small><strong id="moduleCount">4/4</strong></div>
+  <div class="stat"><small>DEPLOYMENTS</small><strong id="deployCount">0</strong></div>
+  <div class="stat"><small>CONTROL MODE</small><strong class="red">LOCAL</strong></div>
+  <div class="stat"><small>NETWORK</small><strong class="green">SIMULATED</strong></div>
+ </div>
+ <div class="panel"><h2>INTERACTIVE SYSTEM MAP</h2><div class="map" id="systemMap">
+  <div class="node on">A.R.L. CORE</div><br>
+  <div class="node on" data-node="mission">MISSION CONTROL</div>
+  <div class="node on" data-node="database">DATABASE</div>
+  <div class="node on" data-node="cyber">CYBER OPS</div>
+  <div class="node on" data-node="terminal">TERMINAL</div>
+ </div></div>
+ <div class="panel"><h2>MODULE MANAGEMENT</h2><div class="modulegrid" id="moduleGrid"></div></div>
+ <div class="panel"><h2>MISSION DEPLOYMENT</h2>
+  <label>Deployment name</label><input class="field" id="deployName" placeholder="Example: Operation Redline">
+  <button class="btn" onclick="deployMission()">DEPLOY SIMULATION</button>
+  <div id="deployOutput" class="feed"></div>
+ </div>
+</section>
+
+<section class="page" id="terminal">
+ <div class="eyebrow">LOCAL COMMAND INTERPRETER</div><h1>COMMAND TERMINAL</h1><p class="sub">Type HELP to see available commands.</p>
+ <div class="terminal" id="terminalOutput">A.R.L. GEN 12.5 TERMINAL
+N.X. OVERDRIVE INITIALIZED.
+Type HELP to list commands.</div>
+ <div class="terminalrow"><input id="commandInput" placeholder="Enter command..." autocomplete="off"><button class="btn" onclick="runCommand()">EXECUTE</button></div>
+</section>
+
+<section class="page" id="missions">
+ <div class="eyebrow">OPERATION MANAGEMENT</div><h1>MISSION CONTROL</h1><p class="sub">Create and manage local mission records.</p>
+ <div class="panel">
+  <h2>CREATE MISSION</h2>
+  <input class="field" id="missionName" placeholder="Mission name">
+  <select id="missionPriority" class="field"><option>Normal</option><option>High</option><option>Critical</option></select>
+  <textarea id="missionDesc" placeholder="Mission description"></textarea>
+  <button class="btn" onclick="addMission()">CREATE MISSION</button>
+ </div>
+ <div class="panel"><h2>MISSION DATABASE</h2><div id="missionList"></div></div>
+</section>
+
+<section class="page" id="planner">
+ <div class="eyebrow">STRATEGIC PLANNING</div><h1>TACTICAL PLANNER</h1>
+ <div class="panel">
+  <h2>NEW PLAN</h2><input class="field" id="planName" placeholder="Plan title">
+  <textarea id="planText" placeholder="Write tactical plan..."></textarea>
+  <button class="btn" onclick="addPlan()">SAVE PLAN</button>
+ </div>
+ <div class="panel"><h2>SAVED PLANS</h2><div id="planList"></div></div>
+</section>
+
+<section class="page" id="cyber">
+ <div class="eyebrow">DEFENSIVE SECURITY SIMULATION</div><h1>CYBER OPERATIONS</h1>
+ <p class="sub">Educational local simulations. No external network scanning or intrusion.</p>
+ <div class="panel"><h2>NETWORK TOPOLOGY SIMULATOR</h2>
+  <div class="map" id="networkMap">
+   <div class="node on">LOCAL CORE</div><br>
+   <div class="node on">NODE 01</div><div class="node on">NODE 02</div><div class="node on">NODE 03</div>
   </div>
+  <button class="btn" onclick="scanSimulation()">RUN LOCAL DIAGNOSTIC</button>
+  <div id="networkResult" class="feed"></div>
+ </div>
+ <div class="panel"><h2>DIGITAL ARTIFACT INSPECTOR</h2>
+  <textarea id="artifact" placeholder="Paste text to inspect..."></textarea>
+  <button class="btn" onclick="inspectArtifact()">INSPECT ARTIFACT</button>
+  <pre id="artifactResult" class="feed"></pre>
+ </div>
+ <div class="panel"><h2>SHA-256 INTEGRITY CHECKER</h2>
+  <textarea id="hashInput" placeholder="Enter text to calculate SHA-256 hash"></textarea>
+  <button class="btn" onclick="hashText()">GENERATE HASH</button>
+  <pre id="hashResult" style="white-space:pre-wrap;word-break:break-all;color:#ff7777"></pre>
+ </div>
 </section>
 
-<section class="page" id="page-terminal">
-  <div class="pagehead"><div><div class="eyebrow">INTERACTIVE CONSOLE</div><h1>COMMAND TERMINAL</h1><p class="sub">Type HELP to display available commands.</p></div></div>
-  <div class="panel"><h2>TERMINAL OUTPUT</h2><div class="terminal" id="terminalOutput">A.R.L. COMMAND TERMINAL // GEN 12.2
-Local command processor initialized.
-Type HELP to begin.</div><div class="terminal-line" style="margin-top:10px"><input id="terminalInput" list="commandHints" placeholder="Enter command..." autocomplete="off"><datalist id="commandHints"><option value="help"><option value="status"><option value="time"><option value="date"><option value="whoami"><option value="missions"><option value="logs"><option value="uptime"><option value="clear"><option value="about"><option value="reactor"><option value="hello"></datalist><button class="btn" onclick="runTerminal()">EXECUTE</button></div><p class="sub">Commands run locally in this page. They do not control your device or external systems.</p></div>
+<section class="page" id="lab">
+ <div class="eyebrow">UTILITY MODULES</div><h1>CYBER LAB</h1>
+ <div class="panel"><h2>BASE64 ENCODER / DECODER</h2>
+  <textarea id="baseInput" placeholder="Enter text..."></textarea>
+  <button class="btn" onclick="base64('encode')">ENCODE</button><button class="btn" onclick="base64('decode')">DECODE</button>
+  <textarea id="baseOutput" placeholder="Output..." readonly></textarea>
+ </div>
+ <div class="panel"><h2>PASSWORD GENERATOR</h2>
+  <label>Length</label><input class="field" id="passLength" type="number" min="8" max="64" value="16">
+  <button class="btn" onclick="generatePassword()">GENERATE</button>
+  <input class="field" id="passOutput" readonly placeholder="Generated password">
+ </div>
 </section>
 
-<section class="page" id="page-missions">
-  <div class="pagehead"><div><div class="eyebrow">OPERATIONS MANAGEMENT</div><h1>MISSION CONTROL</h1><p class="sub">Create and track fictional or personal tasks.</p></div></div>
-  <div class="panel"><h2>CREATE MISSION</h2><div class="formgrid"><div><label>MISSION NAME</label><input class="field" id="missionName" placeholder="Enter mission name"></div><div><label>PRIORITY</label><select id="missionPriority"><option>Normal</option><option>High</option><option>Critical</option><option>Low</option></select></div></div><label>MISSION DETAILS</label><textarea id="missionDetails" placeholder="Mission description..."></textarea><button class="btn" onclick="addMission()">CREATE MISSION</button></div>
-  <div class="panel"><h2>MISSION REGISTRY</h2><div id="missionList"></div></div>
+<section class="page" id="monitor">
+ <div class="eyebrow">DIAGNOSTIC INTERFACE</div><h1>SYSTEM MONITOR</h1>
+ <div class="grid">
+  <div class="stat"><small>CONNECTION</small><strong id="connection">ONLINE</strong></div>
+  <div class="stat"><small>LANGUAGE</small><strong id="language">-</strong></div>
+  <div class="stat"><small>SCREEN</small><strong id="screen">-</strong></div>
+  <div class="stat"><small>STORAGE API</small><strong id="storage">-</strong></div>
+ </div>
+ <div class="panel"><h2>LOCAL DIAGNOSTICS</h2><div id="diagnostics"></div><button class="btn" onclick="updateMonitor()">REFRESH STATUS</button></div>
 </section>
 
-<section class="page" id="page-planner">
-  <div class="pagehead"><div><div class="eyebrow">STRATEGIC WORKSPACE</div><h1>TACTICAL PLANNER</h1><p class="sub">Organize plans, steps and notes.</p></div></div>
-  <div class="panel"><h2>NEW PLAN</h2><label>PLAN TITLE</label><input class="field" id="planTitle" placeholder="Plan title"><label>PLAN DETAILS / STEPS</label><textarea id="planBody" placeholder="Write your plan..."></textarea><button class="btn" onclick="addPlan()">SAVE PLAN</button></div>
-  <div class="panel"><h2>SAVED PLANS</h2><div id="planList"></div></div>
+<section class="page" id="logs">
+ <div class="eyebrow">COMMANDER RECORDS</div><h1>COMMANDER LOG</h1>
+ <div class="panel"><h2>NEW ENTRY</h2><textarea id="logInput" placeholder="Write a log entry..."></textarea><button class="btn" onclick="addLog()">SAVE LOG</button></div>
+ <div class="panel"><h2>LOG HISTORY</h2><div id="logList"></div></div>
 </section>
 
-<section class="page" id="page-cyberlab">
-  <div class="pagehead"><div><div class="eyebrow">UTILITY MODULE</div><h1>CYBER LAB</h1><p class="sub">Local text utilities for learning and testing.</p></div></div>
-  <div class="grid two">
-    <div class="panel"><h2>BASE64 TOOL</h2><label>INPUT TEXT</label><textarea id="baseInput" placeholder="Enter text..."></textarea><div class="row"><button class="btn" onclick="base64Encode()">ENCODE</button><button class="btn secondary" onclick="base64Decode()">DECODE</button></div><label>OUTPUT</label><textarea id="baseOutput" readonly placeholder="Result..."></textarea><button class="btn secondary" onclick="copyText('baseOutput')">COPY OUTPUT</button></div>
-    <div class="panel"><h2>RANDOM PASSWORD GENERATOR</h2><label>LENGTH</label><input class="field" type="number" id="passLength" min="8" max="64" value="16"><div class="row"><label><input type="checkbox" id="passSymbols" checked style="width:auto"> Include symbols</label></div><button class="btn" onclick="generatePassword()">GENERATE</button><label>GENERATED RESULT</label><input class="field" id="passOutput" readonly><button class="btn secondary" onclick="copyText('passOutput')">COPY</button><p class="sub">Generated locally in your browser. Do not reuse important passwords.</p></div>
-  </div>
+<section class="page" id="archive">
+ <div class="eyebrow">RECORD STORAGE</div><h1>ARCHIVE SYSTEM</h1>
+ <div class="panel"><h2>NEW ARCHIVE RECORD</h2><input class="field" id="archiveTitle" placeholder="Record title"><textarea id="archiveText" placeholder="Record details..."></textarea><button class="btn" onclick="addArchive()">STORE RECORD</button></div>
+ <div class="panel"><h2>ARCHIVE DATABASE</h2><div id="archiveList"></div></div>
 </section>
 
-<section class="page" id="page-logs">
-  <div class="pagehead"><div><div class="eyebrow">PERSONAL RECORDS</div><h1>COMMANDER LOG</h1><p class="sub">Timestamped notes and activity records.</p></div></div>
-  <div class="panel"><h2>NEW LOG ENTRY</h2><input class="field" id="logTitle" placeholder="Log title"><textarea id="logBody" placeholder="Write a log entry..."></textarea><button class="btn" onclick="addLog()">SAVE LOG</button></div>
-  <div class="panel"><h2>LOG HISTORY</h2><div id="logList"></div></div>
+<section class="page" id="database">
+ <div class="eyebrow">LOCAL DATA MANAGEMENT</div><h1>DATABASE</h1>
+ <div class="panel"><h2>DATA BACKUP</h2>
+  <button class="btn" onclick="exportData()">EXPORT JSON</button>
+  <label>Import JSON backup</label><input type="file" class="field" id="importFile" accept=".json,application/json">
+  <button class="btn" onclick="importData()">IMPORT BACKUP</button>
+  <button class="btn" onclick="resetData()">RESET ALL DATA</button>
+ </div>
+ <div class="panel"><h2>DATABASE STATUS</h2><pre id="dbStatus" class="feed"></pre></div>
 </section>
 
-<section class="page" id="page-archive">
-  <div class="pagehead"><div><div class="eyebrow">RECORD STORAGE</div><h1>ARCHIVE SYSTEM</h1><p class="sub">Store reference notes in this browser.</p></div></div>
-  <div class="panel"><h2>CREATE ARCHIVE</h2><input class="field" id="archiveTitle" placeholder="Archive title"><textarea id="archiveBody" placeholder="Archive content..."></textarea><button class="btn" onclick="addArchive()">STORE ARCHIVE</button></div>
-  <div class="panel"><h2>ARCHIVE REGISTRY</h2><div id="archiveList"></div></div>
+<section class="page" id="voice">
+ <div class="eyebrow">VOICE INTERFACE</div><h1>JARVIS VOICE</h1>
+ <div class="panel"><h2>SPEECH OUTPUT</h2><input class="field" id="speechText" placeholder="Enter message for JARVIS..."><button class="btn" onclick="speak()">SPEAK</button><button class="btn gray" onclick="speechSynthesis.cancel()">STOP</button></div>
+ <div class="panel"><h2>VOICE INPUT</h2><button class="btn" onclick="listen()">START LISTENING</button><p id="voiceResult" class="muted">Voice input status: standby.</p></div>
 </section>
 
-<section class="page" id="page-database">
-  <div class="pagehead"><div><div class="eyebrow">LOCAL DATA MANAGEMENT</div><h1>DATABASE SIMULATION</h1><p class="sub">Export or import A.R.L. records stored in this browser.</p></div></div>
-  <div class="grid">
-    <div class="stat"><div class="k">MISSIONS</div><div class="v" id="dbMissions">0</div></div>
-    <div class="stat"><div class="k">PLANS</div><div class="v" id="dbPlans">0</div></div>
-    <div class="stat"><div class="k">LOGS</div><div class="v" id="dbLogs">0</div></div>
-    <div class="stat"><div class="k">ARCHIVES</div><div class="v" id="dbArchives">0</div></div>
-  </div>
-  <div class="panel"><h2>DATABASE OPERATIONS</h2><div class="row"><button class="btn" onclick="exportDatabase()">EXPORT JSON</button><label class="btn secondary" style="display:inline-block">IMPORT JSON<input type="file" accept=".json,application/json" id="importFile" hidden onchange="importDatabase(event)"></label><button class="btn danger" onclick="resetDatabase()">RESET DATABASE</button></div><p class="sub">Reset permanently clears this website's locally saved A.R.L. records in this browser.</p></div>
-</section>
-
-<section class="page" id="page-monitor">
-  <div class="pagehead"><div><div class="eyebrow">DIAGNOSTICS</div><h1>SYSTEM MONITOR</h1><p class="sub">Browser-visible environment information only.</p></div></div>
-  <div class="panel"><h2>ENVIRONMENT STATUS</h2><table class="tablelike"><tbody id="monitorTable"></tbody></table><p class="sub">This page cannot inspect private device internals, installed apps, or hardware health.</p></div>
-  <div class="panel"><h2>NOTIFICATIONS & SOUND</h2><div class="row"><button class="btn" onclick="enableNotifications()">ENABLE NOTIFICATIONS</button><button class="btn secondary" onclick="toggleSound()">TOGGLE UI SOUND</button><span class="badge" id="soundState">SOUND: ON</span></div></div>
-</section>
-
-<section class="page" id="page-voice">
-  <div class="pagehead"><div><div class="eyebrow">JARVIS INTERFACE</div><h1>VOICE SYSTEM</h1><p class="sub">Browser speech input and text-to-speech output.</p></div></div>
-  <div class="panel"><div class="reactor"><b>ARL</b></div><h2 style="text-align:center">VOICE CONTROL</h2><p id="voiceStatus" class="status" style="text-align:center">VOICE SYSTEM: STANDBY</p><div class="row" style="justify-content:center"><button class="btn" onclick="startVoice()">🎙 ACTIVATE MICROPHONE</button><button class="btn danger" onclick="stopVoice()">STOP</button><button class="btn secondary" onclick="speak('Welcome back, Commander Ian. A.R.L. is online.')">TEST VOICE</button></div><label>SPEAK TEXT</label><input class="field" id="speakText" placeholder="Type something for A.R.L. to say"><button class="btn" onclick="speakTyped()">SPEAK</button><p class="sub">Speech recognition support varies by browser. Some browsers process voice input through an online recognition service.</p></div>
-  <div class="panel"><h2>SUPPORTED VOICE COMMANDS</h2><p class="muted">"Halo" · "Status" · "Waktu" · "Tanggal" · "Buka terminal" · "Buka misi" · "Buka planner" · "Siapa kamu"</p></div>
-</section>
-
-<footer><h1 class="beta">BETA</h1><p class="made">made by ian</p><div class="footcap">A.R.L. GEN 12.2 // N.X. OVERDRIVE</div></footer>
+<footer>
+ <p class="beta">BETA</p>
+ <p class="made">made by ian</p>
+ <div class="caption">A.R.L. GEN 12.5 // N.X. OVERDRIVE</div>
+</footer>
 </main>
 </div>
-<div id="toast"></div>
 
 <script>
 "use strict";
+const $=id=>document.getElementById(id);
+const read=(key,def=[])=>{try{return JSON.parse(localStorage.getItem("arl_"+key))??def}catch{return def}};
+const save=(key,value)=>{localStorage.setItem("arl_"+key,JSON.stringify(value));};
+let missions=read("missions"),plans=read("plans"),logs=read("logs"),archives=read("archives");
+let deployments=0;
+const started=Date.now();
+let modules={MISSION:true,DATABASE:true,CYBER:true,TERMINAL:true};
 
-/* A.R.L. GEN 12.2 LOCAL CORE */
-
-const DB_KEY = "arl_gen122_database";
-const START_TIME = Date.now();
-let soundEnabled = true;
-let recognition = null;
-let toastTimer = null;
-
-function freshDB(){return {missions:[],plans:[],logs:[],archives:[]};}
-function loadDB(){
-  try{
-    const parsed=JSON.parse(localStorage.getItem(DB_KEY));
-    if(!parsed || typeof parsed!=="object") return freshDB();
-    return {
-      missions:Array.isArray(parsed.missions)?parsed.missions:[],
-      plans:Array.isArray(parsed.plans)?parsed.plans:[],
-      logs:Array.isArray(parsed.logs)?parsed.logs:[],
-      archives:Array.isArray(parsed.archives)?parsed.archives:[]
-    };
-  }catch(e){return freshDB();}
-}
-let db=loadDB();
-function saveDB(){try{localStorage.setItem(DB_KEY,JSON.stringify(db));}catch(e){toast("Storage unavailable or full.");}}
-function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
-function stamp(){return new Date().toLocaleString();}
-function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function toast(message){
-  const el=document.getElementById("toast");el.textContent=message;el.style.display="block";
-  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display="none",2600);uiSound(740,.055);
-}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function stamp(){return new Date().toLocaleString("id-ID");}
 function feed(message){
-  const el=document.getElementById("systemFeed");
-  if(!el)return;
-  const line=document.createElement("div");
-  line.textContent="["+new Date().toLocaleTimeString()+"] "+message;
-  el.prepend(line);
-  while(el.children.length>35)el.lastChild.remove();
+ const el=$("feed");const line=document.createElement("div");
+ line.textContent="["+new Date().toLocaleTimeString()+"] "+message;
+ el.prepend(line);
+ while(el.children.length>40)el.lastChild.remove();
 }
-function uiSound(freq=520,duration=.045){
-  if(!soundEnabled)return;
-  try{
-    const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
-    const ctx=new Ctx(),osc=ctx.createOscillator(),gain=ctx.createGain();
-    osc.frequency.value=freq;osc.type="sine";gain.gain.setValueAtTime(.035,ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);
-    osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+duration);
-    osc.onended=()=>ctx.close();
-  }catch(e){}
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+ document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ if(id==="monitor")updateMonitor();
+ if(id==="database")updateDB();
 }
+document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 
-/* BOOT */
-const bootMessages=["INITIALIZING CORE...","LOADING COMMAND MODULES...","CHECKING LOCAL DATABASE...","STARTING VOICE INTERFACE...","ALL SYSTEMS READY"];
-let bootProgress=0;
-const bootTimer=setInterval(()=>{
-  bootProgress=Math.min(100,bootProgress+Math.floor(Math.random()*8)+3);
-  document.getElementById("bootbar").style.width=bootProgress+"%";
-  document.getElementById("bootmsg").textContent=bootMessages[Math.min(4,Math.floor(bootProgress/25))];
-  if(bootProgress>=100){clearInterval(bootTimer);const b=document.getElementById("bootenter");b.disabled=false;b.textContent="ENTER SYSTEM";}
-},160);
-function enterSystem(){
-  const b=document.getElementById("boot");b.style.opacity="0";
-  setTimeout(()=>{b.style.display="none";feed("Commander session initialized.");speak("Welcome back, Commander Ian.");},800);
+function updateClock(){
+ $("clock").textContent=new Date().toLocaleTimeString("id-ID");
+ const sec=Math.floor((Date.now()-started)/1000);
+ $("uptime").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");
 }
+setInterval(updateClock,1000);updateClock();
 
-/* NAVIGATION */
-function showPage(name,button){
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  const page=document.getElementById("page-"+name);if(page)page.classList.add("active");
-  document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
-  document.getElementById("sidebar").classList.remove("open");
-  if(name==="monitor")renderMonitor();
-  uiSound(620,.035);
+function renderMissions(){
+ $("missionCount").textContent=missions.filter(m=>!m.done).length;
+ $("missionList").innerHTML=missions.length?missions.map((m,i)=>`
+ <div class="item"><b>${escapeHTML(m.name)}</b> <span class="red">[${escapeHTML(m.priority)}]</span>
+ <small>${escapeHTML(m.desc)} · ${escapeHTML(m.date)}</small>
+ <div class="actions"><button class="btn" onclick="toggleMission(${i})">${m.done?"REOPEN":"COMPLETE"}</button><button class="btn gray" onclick="deleteItem('missions',${i})">DELETE</button></div></div>`).join(""):'<div class="muted">No mission records.</div>';
 }
-function toggleSidebar(){document.getElementById("sidebar").classList.toggle("open");}
-
-/* CLOCK + UPTIME */
-function clockTick(){
-  const now=new Date(),time=now.toLocaleTimeString("id-ID");
-  document.getElementById("topclock").textContent=time;
-  document.getElementById("dashclock").textContent=time;
-  document.getElementById("dashdate").textContent=now.toLocaleDateString("id-ID",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
-  const sec=Math.floor((Date.now()-START_TIME)/1000),h=String(Math.floor(sec/3600)).padStart(2,"0"),m=String(Math.floor(sec%3600/60)).padStart(2,"0"),s=String(sec%60).padStart(2,"0");
-  document.getElementById("uptime").textContent=`SESSION UPTIME: ${h}:${m}:${s}`;
-}
-setInterval(clockTick,1000);clockTick();
-
-/* DASHBOARD + DATABASE */
-function renderStats(){
-  const counts={M:db.missions.filter(x=>!x.done).length,P:db.plans.length,L:db.logs.length,A:db.archives.length};
-  document.getElementById("statMissions").textContent=counts.M;
-  document.getElementById("statPlans").textContent=counts.P;
-  document.getElementById("statLogs").textContent=counts.L;
-  document.getElementById("statArchives").textContent=counts.A;
-  document.getElementById("dbMissions").textContent=db.missions.length;
-  document.getElementById("dbPlans").textContent=db.plans.length;
-  document.getElementById("dbLogs").textContent=db.logs.length;
-  document.getElementById("dbArchives").textContent=db.archives.length;
-}
-function renderAll(){renderStats();renderMissions();renderPlans();renderLogs();renderArchives();}
-function renderList(target,items,kind){
-  const el=document.getElementById(target);if(!items.length){el.innerHTML='<div class="empty">NO RECORDS FOUND</div>';return;}
-  el.innerHTML=items.slice().reverse().map(item=>{
-    const title=esc(item.title||item.name||"Untitled"),body=esc(item.body||item.details||"");
-    const meta=esc(item.created||"");
-    let extra="";
-    if(kind==="mission")extra=`<span class="badge">${esc(item.priority||"Normal")}</span> <span class="badge">${item.done?"COMPLETED":"ACTIVE"}</span>`;
-    return `<div class="item"><div class="row between"><div class="item-title">${title}</div>${extra}</div><div class="item-meta">${meta}</div><div style="white-space:pre-wrap;margin-top:7px;color:#bbb">${body||'<span class="muted">No details</span>'}</div><div class="item-actions">${kind==="mission"?`<button class="btn secondary" onclick="toggleMission('${item.id}')">${item.done?"REOPEN":"COMPLETE"}</button>`:""}<button class="btn danger" onclick="deleteRecord('${kind}','${item.id}')">DELETE</button></div></div>`;
-  }).join("");
-}
-function renderMissions(){renderList("missionList",db.missions,"mission");}
-function renderPlans(){renderList("planList",db.plans,"plan");}
-function renderLogs(){renderList("logList",db.logs,"log");}
-function renderArchives(){renderList("archiveList",db.archives,"archive");}
-
-/* MISSION CONTROL */
 function addMission(){
-  const name=document.getElementById("missionName").value.trim(),details=document.getElementById("missionDetails").value.trim(),priority=document.getElementById("missionPriority").value;
-  if(!name){toast("Mission name is required.");return;}
-  db.missions.push({id:id(),name,details,priority,done:false,created:stamp()});saveDB();renderAll();
-  document.getElementById("missionName").value="";document.getElementById("missionDetails").value="";
-  feed("Mission created: "+name);toast("Mission created.");
+ const name=$("missionName").value.trim();if(!name)return alert("Mission name required.");
+ missions.push({name,priority:$("missionPriority").value,desc:$("missionDesc").value.trim(),done:false,date:stamp()});
+ save("missions",missions);$("missionName").value="";$("missionDesc").value="";renderMissions();feed("Mission created: "+name);
 }
-function toggleMission(key){
-  const item=db.missions.find(x=>x.id===key);if(!item)return;
-  item.done=!item.done;saveDB();renderAll();feed("Mission updated: "+item.name);toast(item.done?"Mission completed.":"Mission reopened.");
+function toggleMission(i){missions[i].done=!missions[i].done;save("missions",missions);renderMissions();feed("Mission status updated.");}
+function renderPlans(){
+ $("planList").innerHTML=plans.length?plans.map((p,i)=>`<div class="item"><b>${escapeHTML(p.name)}</b><small>${escapeHTML(p.text)}<br>${escapeHTML(p.date)}</small><button class="btn gray" onclick="deleteItem('plans',${i})">DELETE</button></div>`).join(""):'<div class="muted">No saved plans.</div>';
 }
-
-/* PLANNER */
 function addPlan(){
-  const title=document.getElementById("planTitle").value.trim(),body=document.getElementById("planBody").value.trim();
-  if(!title){toast("Plan title is required.");return;}
-  db.plans.push({id:id(),title,body,created:stamp()});saveDB();renderAll();
-  document.getElementById("planTitle").value="";document.getElementById("planBody").value="";
-  feed("Tactical plan saved: "+title);toast("Plan saved.");
+ const name=$("planName").value.trim(),text=$("planText").value.trim();if(!name||!text)return alert("Title and plan required.");
+ plans.push({name,text,date:stamp()});save("plans",plans);$("planName").value="";$("planText").value="";renderPlans();feed("Tactical plan saved.");
 }
-
-/* LOGS + ARCHIVES */
-function addLog(){
-  const title=document.getElementById("logTitle").value.trim(),body=document.getElementById("logBody").value.trim();
-  if(!title&&!body){toast("Enter a title or log content.");return;}
-  db.logs.push({id:id(),title:title||"Untitled log",body,created:stamp()});saveDB();renderAll();
-  document.getElementById("logTitle").value="";document.getElementById("logBody").value="";
-  feed("Commander log recorded.");toast("Log saved.");
+function renderLogs(){
+ $("logList").innerHTML=logs.length?logs.map((l,i)=>`<div class="item">${escapeHTML(l.text)}<small>${escapeHTML(l.date)}</small><button class="btn gray" onclick="deleteItem('logs',${i})">DELETE</button></div>`).join(""):'<div class="muted">No log entries.</div>';
 }
-function addArchive(){
-  const title=document.getElementById("archiveTitle").value.trim(),body=document.getElementById("archiveBody").value.trim();
-  if(!title){toast("Archive title is required.");return;}
-  db.archives.push({id:id(),title,body,created:stamp()});saveDB();renderAll();
-  document.getElementById("archiveTitle").value="";document.getElementById("archiveBody").value="";
-  feed("Archive stored: "+title);toast("Archive stored.");
+function addLog(){const text=$("logInput").value.trim();if(!text)return;logs.unshift({text,date:stamp()});save("logs",logs);$("logInput").value="";renderLogs();feed("Commander log saved.");}
+function renderArchives(){
+ $("archiveCount").textContent=archives.length;
+ $("archiveList").innerHTML=archives.length?archives.map((a,i)=>`<div class="item"><b>${escapeHTML(a.title)}</b><small>${escapeHTML(a.text)}<br>${escapeHTML(a.date)}</small><button class="btn gray" onclick="deleteItem('archives',${i})">DELETE</button></div>`).join(""):'<div class="muted">Archive empty.</div>';
 }
-function deleteRecord(kind,key){
-  const map={mission:"missions",plan:"plans",log:"logs",archive:"archives"},bucket=map[kind];if(!bucket)return;
-  if(!confirm("Delete this record?"))return;
-  db[bucket]=db[bucket].filter(x=>x.id!==key);saveDB();renderAll();feed(kind+" record deleted.");toast("Record deleted.");
-}
-
-/* CYBER LAB */
-function base64Encode(){
-  try{document.getElementById("baseOutput").value=btoa(unescape(encodeURIComponent(document.getElementById("baseInput").value)));toast("Text encoded.");}
-  catch(e){toast("Could not encode input.");}
-}
-function base64Decode(){
-  try{document.getElementById("baseOutput").value=decodeURIComponent(escape(atob(document.getElementById("baseInput").value.trim())));toast("Text decoded.");}
-  catch(e){toast("Invalid Base64 input.");}
-}
-function generatePassword(){
-  const length=Math.max(8,Math.min(64,Number(document.getElementById("passLength").value)||16));
-  const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789"+(document.getElementById("passSymbols").checked?"!@#$%^&*()-_=+":"");
-  const bytes=new Uint32Array(length);crypto.getRandomValues(bytes);
-  document.getElementById("passOutput").value=Array.from(bytes,n=>chars[n%chars.length]).join("");toast("Random password generated.");
-}
-function copyText(id){
-  const el=document.getElementById(id);if(!el||!el.value){toast("Nothing to copy.");return;}
-  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(el.value).then(()=>toast("Copied to clipboard.")).catch(()=>toast("Copy unavailable."));}
-  else{el.select();try{document.execCommand("copy");toast("Copied.");}catch(e){toast("Copy unavailable.");}}
-}
-
-/* DATABASE IMPORT / EXPORT */
-function exportDatabase(){
-  const blob=new Blob([JSON.stringify({app:"A.R.L.",version:"12.2",exported:stamp(),data:db},null,2)],{type:"application/json"});
-  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ARL-GEN12-DATABASE.json";a.click();URL.revokeObjectURL(url);toast("Database export prepared.");
-}
-function importDatabase(event){
-  const file=event.target.files&&event.target.files[0];if(!file)return;
-  const reader=new FileReader();
-  reader.onload=()=>{
-    try{
-      const parsed=JSON.parse(reader.result),data=parsed.data||parsed;
-      if(!data||!["missions","plans","logs","archives"].every(k=>Array.isArray(data[k])))throw new Error("Invalid structure");
-      if(!confirm("Import will replace current local records. Continue?"))return;
-      db={missions:data.missions,plans:data.plans,logs:data.logs,archives:data.archives};saveDB();renderAll();feed("Database imported.");toast("Database imported.");
-    }catch(e){toast("Invalid database JSON file.");}
-    event.target.value="";
-  };
-  reader.readAsText(file);
-}
-function resetDatabase(){
-  if(!confirm("This will permanently clear all A.R.L. local records in this browser. Continue?"))return;
-  db=freshDB();saveDB();renderAll();feed("Local database reset.");toast("Database reset.");
-}
-
-/* SYSTEM MONITOR */
-function renderMonitor(){
-  const rows=[
-    ["Browser",navigator.userAgent],
-    ["Language",navigator.language||"Unknown"],
-    ["Platform",navigator.platform||"Unknown"],
-    ["Screen",`${screen.width} × ${screen.height}`],
-    ["Viewport",`${innerWidth} × ${innerHeight}`],
-    ["Connection",navigator.onLine?"Online":"Offline"],
-    ["Local storage",(()=>{try{localStorage.setItem("__arl_test","1");localStorage.removeItem("__arl_test");return"Available";}catch(e){return"Unavailable";}})()],
-    ["Session uptime",document.getElementById("uptime").textContent.replace("SESSION UPTIME: ","")]
-  ];
-  document.getElementById("monitorTable").innerHTML=rows.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("");
-}
-window.addEventListener("online",()=>{feed("Browser connection restored.");renderMonitor();});
-window.addEventListener("offline",()=>{feed("Browser reports offline status.");renderMonitor();});
-function enableNotifications(){
-  if(!("Notification"in window)){toast("Notifications are not supported.");return;}
-  Notification.requestPermission().then(permission=>{
-    if(permission==="granted"){new Notification("A.R.L. GEN 12.2",{body:"Commander interface notifications enabled."});toast("Notifications enabled.");}
-    else toast("Notification permission not granted.");
-  });
-}
-function toggleSound(){soundEnabled=!soundEnabled;document.getElementById("soundState").textContent="SOUND: "+(soundEnabled?"ON":"OFF");if(soundEnabled)uiSound(760,.08);}
-
-/* VOICE OUTPUT + INPUT */
-function speak(text){
-  if(!("speechSynthesis"in window)){toast("Speech output unavailable.");return;}
-  speechSynthesis.cancel();
-  const utterance=new SpeechSynthesisUtterance(text);
-  utterance.lang="en-US";utterance.rate=.92;utterance.pitch=.86;utterance.volume=1;
-  speechSynthesis.speak(utterance);
-}
-function speakTyped(){
-  const text=document.getElementById("speakText").value.trim();if(!text){toast("Enter text first.");return;}speak(text);
-}
-function startVoice(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  const status=document.getElementById("voiceStatus");
-  if(!SR){status.textContent="VOICE INPUT NOT SUPPORTED IN THIS BROWSER";toast("Speech recognition unavailable.");return;}
-  if(recognition){try{recognition.stop();}catch(e){}}
-  recognition=new SR();recognition.lang="id-ID";recognition.continuous=false;recognition.interimResults=false;
-  recognition.onstart=()=>status.textContent="● LISTENING...";
-  recognition.onresult=e=>{const command=e.results[0][0].transcript.toLowerCase();status.textContent="COMMAND: "+command;feed("Voice command: "+command);processVoice(command);};
-  recognition.onerror=e=>{status.textContent="VOICE ERROR: "+e.error;};
-  recognition.onend=()=>{if(status.textContent==="● LISTENING...")status.textContent="VOICE SYSTEM: STANDBY";};
-  try{recognition.start();}catch(e){status.textContent="VOICE START FAILED";}
-}
-function stopVoice(){
-  if(recognition){try{recognition.stop();}catch(e){}recognition=null;}
-  if("speechSynthesis"in window)speechSynthesis.cancel();
-  document.getElementById("voiceStatus").textContent="VOICE SYSTEM: STOPPED";
-}
-function processVoice(command){
-  if(command.includes("halo")||command.includes("hello"))speak("Hello Commander. A.R.L. is online.");
-  else if(command.includes("status"))speak("All local modules are operational.");
-  else if(command.includes("waktu"))speak("Current time is "+new Date().toLocaleTimeString("id-ID"));
-  else if(command.includes("tanggal"))speak("Today is "+new Date().toLocaleDateString("id-ID"));
-  else if(command.includes("siapa kamu"))speak("I am A.R.L. Advanced Response and Logic. N.X. Overdrive system.");
-  else if(command.includes("buka terminal")){showPage("terminal");speak("Command terminal ready.");}
-  else if(command.includes("buka misi")||command.includes("mission")){showPage("missions");speak("Mission control ready.");}
-  else if(command.includes("buka planner")||command.includes("rencana")){showPage("planner");speak("Tactical planner ready.");}
-  else if(command.includes("buka dashboard")){showPage("dashboard");speak("Dashboard ready.");}
-  else speak("Command not recognized. Please repeat.");
-}
-
-/* TERMINAL + AUTOCOMPLETE + HIDDEN COMMANDS */
-const commands=["help","status","time","date","whoami","missions","logs","uptime","clear","about","reactor","hello","secret"];
-function terminalWrite(text){
-  const out=document.getElementById("terminalOutput");out.textContent+="\n["+new Date().toLocaleTimeString()+"] "+text;out.scrollTop=out.scrollHeight;
-}
-function runTerminal(){
-  const input=document.getElementById("terminalInput"),raw=input.value.trim(),cmd=raw.toLowerCase();if(!cmd)return;
-  terminalWrite("$ "+raw);input.value="";uiSound(680,.04);
-  switch(cmd){
-    case"help":terminalWrite("COMMANDS: "+commands.filter(x=>x!=="secret").join(", "));break;
-    case"status":terminalWrite("CORE: ONLINE | STORAGE: "+(function(){try{localStorage.setItem("_t","1");localStorage.removeItem("_t");return"READY";}catch(e){return"UNAVAILABLE";}}())+" | MODE: LOCAL SIMULATION");break;
-    case"time":terminalWrite(new Date().toLocaleTimeString());break;
-    case"date":terminalWrite(new Date().toLocaleDateString());break;
-    case"whoami":terminalWrite("IDENTITY: COMMANDER IAN");break;
-    case"missions":terminalWrite("ACTIVE MISSIONS: "+db.missions.filter(x=>!x.done).length);break;
-    case"logs":terminalWrite("COMMANDER LOG ENTRIES: "+db.logs.length);break;
-    case"uptime":terminalWrite(document.getElementById("uptime").textContent);break;
-    case"about":terminalWrite("A.R.L. GEN 12.2 // ADVANCED RESPONSE & LOGIC // N.X. OVERDRIVE");break;
-    case"reactor":terminalWrite("N.X. REACTOR: SIMULATED / VISUAL MODULE ACTIVE");break;
-    case"hello":terminalWrite("WELCOME BACK, COMMANDER IAN.");speak("Welcome back, Commander Ian.");break;
-    case"secret":terminalWrite("EASTER EGG FOUND: REDLINE PROTOCOL // KEEP THE SYSTEM RUNNING.");break;
-    case"clear":document.getElementById("terminalOutput").textContent="TERMINAL CLEARED.";break;
-    default:terminalWrite("ERROR: UNKNOWN COMMAND. TYPE HELP.");
-  }
-}
-document.getElementById("terminalInput").addEventListener("keydown",e=>{if(e.key==="Enter")runTerminal();});
-document.getElementById("terminalInput").addEventListener("input",e=>{
-  const val=e.target.value.toLowerCase();const match=commands.find(c=>c.startsWith(val));if(match&&val.length>1)e.target.setAttribute("title","Suggestion: "+match);
-});
-
-/* INIT */
-renderAll();
-feed("A.R.L. GEN 12.2 local core loaded.");
-feed("Mission Control, Planner and Archive modules ready.");
-feed("Voice interface standing by.");
-console.log("A.R.L. GEN 12.2 // N.X. OVERDRIVE ONLINE");
-</script>
-</body>
-</html>
+function addArchive(){const title=$("archiveTitle").value.trim(),text=$("archiveText").value.trim();if(!title||!text)return alert("Title and details required.");archives.unshift({title,text,date:stamp()});save("archives",archives);$("archiveTitle").value="";$("archiveText").value="";renderArchives();feed("Archive record stored.");}
+function deleteItem(type,i){
+ if(!confirm("Delete this record?"))return;
+ if(type==="missions")missions.spl
